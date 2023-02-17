@@ -1,45 +1,37 @@
-When you write learning units you can embed different components to make things more interesting. We’ll produce more of these over time.
+You can embed a variety of interactive components in your markdown content to make things more interesting. Note that not all components are available on all products.
 
-### Lecture Video
+| Component     | eLearning | New Work |
+| ------------- | --------- | -------- |
+| Lecture Video | [x]       | [ ]      |
+| Details       | [x]       |
+| Flip Cards    | [x]       |
+| Figure        | [x]       | [x]      |
+
+## Lecture Video
 
 TBD
 
-### Detail/Expand
-
-Display a collapsible block containing arbitrary Markdown content.
-
-```jsx
-<Details summary="UNSR 1325" open>
-  This can be any Markdown content
-</Details>
-```
-
-Make sure you leave empty lines above and below Markdown content, or it won’t render as expected.
-
-#### Parameters
+### Parameters
 
 - `summary` (Required). Text to show when the section is collapsed.
 - `open` (Optional). If this prop is set, the details block will be expanded by default.
 
-### Flip Cards
+## Flip Cards
 
-Display a set of flippable cards containing Markdown content.
+Display a set of flippable cards containing arbitrary Markdown content.
 
 ```jsx
 <FlipCards>
   <Card front="This the front of the card.">This is the back of the card.</Card>
-
   <Card front="This is another card">... and here's the back of that one.</Card>
 </FlipCards>
 ```
 
-Make sure you leave empty lines above and below Markdown content, or it won’t render as expected.
-
 #### Parameters
 
-- `front` (Required). Text to show on the front of the card. Shouldn't be longer than ~25 words.
+- `front` (Required). Text to show on the front of the card. Shouldn't be longer than ~25 words to avoid overflow.
 
-### Figure
+## Figure
 
 Display an image.
 
@@ -54,7 +46,7 @@ Display an image.
 ></Figure>
 ```
 
-#### Parameters
+### Parameters
 
 - `size` **(Required):** How big should the image appear in the layout? Possible values are `tiny`, `medium`, `large`, and `huge`.
 - `src` **(Required)**: The name of an image in the learning unit’s `assets` folder
@@ -63,19 +55,19 @@ Display an image.
 - `credit` (Optional)
 - `license` (Optional): Must be a `license_id` defined in `/content/data/licenses.json`
 
-### Term
+## Term
 
-Show an inline definition of a pre-defined term. To edit the definition or to add a new term, edit `/content/data/terms.json`.
+Show an inline definition of a pre-defined term. To change the definition or to add a new term, edit `/content/data/terms.json`.
 
 ```md
 This is achieved through a broad spectrum of unilateral, bilateral, and multilateral measures and agreements such as the <Term t="BWC">Biological Weapons Convention</Term>, which is designed to eliminate biological weapons.
 ```
 
-#### Parameters
+### Parameters
 
 - `t` **(Required):** Term to be defined. Must be a `term_id` defined in `/content/data/terms.json`
 
-### Quote
+## Quote
 
 Display a quotation.
 
@@ -89,37 +81,35 @@ This world in arms is not spending money alone. **It is spending the sweat of it
 </Quote>
 ```
 
-#### Parameters
+### Parameters
 
 - `type` (Optional)**.** Possible values are `document` and `default`.
 - `audio` (Optional): Must be a valid `.mp3` file.
 - `fullDocument` (Optional)
 - `cite` (Optional)
 
-### Timeline/Event
+## Timeline/Event
 
 Display a simple timeline of chronological events. Each event is represented by an `<Event>`-element containing arbitrary Markdown content.
 
 ```jsx
 <Timeline>
   <Event date="1675" title="Strasbourg Agreement">
-    Signed between France and the Holy Roman Empire following the Siege of Groningen (1672), this treaty was the first international agreement banning
-    the use of chemical weapons, specifically poisoned bullets.
+    Signed between France and the Holy Roman Empire following the Siege of Groningen (1672), this treaty was the first international agreement banning the use of chemical weapons, specifically poisoned bullets.
   </Event>
   <Event date="1863" title="Lieber Code">
-    The Lieber Code (named after its author, the legal scholar Franz Lieber) was a set of instructions issued by Abraham Lincoln to Union soldiers in
-    the American Civil War. Among other provisions, it prohibited the use of poison on the battlefield:
+    The Lieber Code (named after its author, the legal scholar Franz Lieber) was a set of instructions issued by Abraham Lincoln to Union soldiers in the American Civil War. Among other provisions, it prohibited the use of poison on the battlefield:
   </Event>
 </Timeline>
 ```
 
-#### Event Parameters
+### Event Parameters
 
 - `date` (Optional): When did the event take place? Currently, this is just String that’s not processed in any special way, but that might change in the future.
 - `title` (Optional): Title for the event.
 - `collapsed` (Optional): Minimize the event description by default. Default: `false`.
 
-### Details
+## Details
 
 Display a collapsible section of arbitrary markdown content.
 
@@ -132,25 +122,25 @@ Display a collapsible section of arbitrary markdown content.
 </Details>
 ```
 
-#### Parameters
+### Parameters
 
 - `summary` **(Required)**: Text to appear when the section is collapsed
 - `open` (Optional). If this prop is set, the details block will be expanded by default.
 
-Wrap multiple `<Details>` components in a `<DetailsGroup>` component to display them in a coherent unit:
+Wrap multiple `<Details>` components in a `<DetailsGroup>` component to display them as a coherent unit:
 
-```jsx
+```md
 <DetailsGroup>
   <Details summary="...">...</Details>
   <Details summary="...">...</Details>
 </DetailsGroup>
 ```
 
-### Tabs
+## Tabs
 
 Display an interactive tabs component.
 
-```jsx
+```md
 <Tabs>
   <Tab title="Biological weapons and materials">Tab content A</Tab>
   <Tab title="Chemical weapons and materials">Tab B</Tab>
@@ -158,13 +148,13 @@ Display an interactive tabs component.
 </Tabs>
 ```
 
-#### Tab Parameters
+### Parameters
 
 - `title` **(Required)**: Text to appear on the tab controller
 
-### Quiz
+## Quiz
 
-Display an interactive quiz inside a learning unit chapter.
+Display an interactive quiz.
 
 ```jsx
 <Quiz>
@@ -183,7 +173,7 @@ Display an interactive quiz inside a learning unit chapter.
 </Quiz>
 ```
 
-#### Question Parameters
+### Question Parameters
 
 - `type` **(Required):** Possible values are `MultipleChoice` and `Radio`. More might be added in the future.
 - `question` **(Required):** Text of the question to be displayed. Should end with a question mark.
