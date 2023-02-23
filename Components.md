@@ -6,6 +6,7 @@ You can embed a variety of interactive components in your markdown content to ma
 | Details       | [x]       |
 | Flip Cards    | [x]       |
 | Figure        | [x]       | [x]      |
+| [Related](#related)       | [x]       | [x]      |
 
 ## Lecture Video
 
@@ -178,3 +179,18 @@ Display an interactive quiz.
 - `type` **(Required):** Possible values are `MultipleChoice` and `Radio`. More might be added in the future.
 - `question` **(Required):** Text of the question to be displayed. Should end with a question mark.
 - `hint` (Optional)
+
+## Related
+
+Display a link to a related learning unit or chapter.
+
+```jsx
+<Related unit="lu-02" chapter="2" />
+```
+
+### Parameters
+
+- `unit` **(Required)**: Relative directory of the related learning unit.
+- `chapter` (Optional): Index of the related chapter.
+
+To link to a unit as a whole, omit the `chapter` parameter.
