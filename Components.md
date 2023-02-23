@@ -51,7 +51,7 @@ Display an image.
 
 - `size` **(Required):** How big should the image appear in the layout? Possible values are `tiny`, `medium`, `large`, and `huge`.
 - `src` **(Required)**: The name of an image in the learning unit’s `assets` folder
-- `alt` **(Required)**: Short, visual description of the image.
+- `alt` **(Required)**: Short, visual description of the image. If you're new to writing alt text, [this article](https://www.maxkohler.com/posts/everything-i-know-about-alt-text/) is a good reference.
 - `caption` (Optional)
 - `credit` (Optional)
 - `license` (Optional): Must be a `license_id` defined in `/content/data/licenses.json`
