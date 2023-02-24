@@ -16,14 +16,12 @@ You can embed a variety of interactive components in your markdown content to ma
 
 ## Lecture Video
 
-```md
+```jsx
 <LectureVideo
 smil="lu19/lu19_vl4-2.smil"
 poster="https://nonproliferation-elearning.eu/learningunits/cyber/vid/lu19_vl4-2.jpg"
 subtitles="https://nonproliferation-elearning.eu/learningunits/cyber/vid/lu19_vl4-2.vtt"
-provider="video-stream"
-
->
+provider="video-stream">
 
 This is the video's transcript. It can contain **bold**, _italics_, [links](#1), and most of the components listed below.
 
@@ -41,7 +39,7 @@ This is the video's transcript. It can contain **bold**, _italics_, [links](#1),
 
 Display a set of flippable cards containing arbitrary Markdown content.
 
-```md
+```jsx
 <FlipCards>
   <Card front="This the front of the card.">This is the back of the card.</Card>
   <Card front="This is another card">... and here's the back of that one.</Card>
@@ -56,7 +54,7 @@ Display a set of flippable cards containing arbitrary Markdown content.
 
 Display an image.
 
-```md
+```jsx
 <Figure
   size="large"
   src="ban-is-coming.jpg"
@@ -80,7 +78,7 @@ Display an image.
 
 Display external content in an `<iframe/>`.
 
-```md
+```jsx
 <Embed src="/treaty/index.html" size="large" />
 ```
 
@@ -89,7 +87,7 @@ Display external content in an `<iframe/>`.
 Show an inline definition of a pre-defined term. To change the definition or to add a new term, edit `/content/data/terms.json`.
 
 ```md
-This is achieved through a broad spectrum of unilateral, bilateral, and multilateral measures and agreements such as the <Term t="BWC">Biological Weapons Convention</Term>, which is designed to eliminate biological weapons.
+Agreements such as the <Term t="BWC">Biological Weapons Convention</Term> are designed to eliminate biological weapons.
 ```
 
 ### Props
@@ -100,7 +98,7 @@ This is achieved through a broad spectrum of unilateral, bilateral, and multilat
 
 Display a quotation.
 
-```md
+```jsx
 <Quote type="document" fullDocument="https://en.wikisource.org/wiki/The_Chance_for_Peace" cite='Dwight D. Eisenhower, "Chance for Peace", speech to American Society of Newspaper Editors.'>
     
 [...] **Every gun that is made, every warship launched, every rocket fired signifies, in the final sense, a theft from those who hunger and are not fed, those who are cold and are not clothed.**
@@ -121,7 +119,7 @@ This world in arms is not spending money alone. **It is spending the sweat of it
 
 Display a simple timeline of chronological events. Each event is represented by an `<Event>`-element containing arbitrary Markdown content.
 
-```md
+```jsx
 <Timeline>
 
   <Event date="1675" title="Strasbourg Agreement">
@@ -148,7 +146,7 @@ Display a simple timeline of chronological events. Each event is represented by 
 
 Display a collapsible section of arbitrary markdown content.
 
-```md
+```jsx
 <Details summary="Biological weapons and materials" open>
 
 - 1925 Protocol for the Prohibition of Asphyxiating, Poisonous or Other Gases, and of Bacteriological Methods of Warfare
@@ -164,7 +162,7 @@ Display a collapsible section of arbitrary markdown content.
 
 Wrap multiple `<Details>` components in a `<DetailsGroup>` component to display them as a coherent unit:
 
-```md
+```jsx
 <DetailsGroup>
   <Details summary="...">...</Details>
   <Details summary="...">...</Details>
@@ -175,7 +173,7 @@ Wrap multiple `<Details>` components in a `<DetailsGroup>` component to display 
 
 Display an interactive tabs component.
 
-```md
+```jsx
 <Tabs>
   <Tab title="Biological weapons and materials">Tab content A</Tab>
   <Tab title="Chemical weapons and materials">Tab B</Tab>
@@ -189,7 +187,7 @@ Display an interactive tabs component.
 
 ## Callout
 
-```md
+```jsx
 <Callout title="This is the title">
 
 This is the content of the callout. It can contain **bold**, _italics_, and other rich text and components.
@@ -201,7 +199,7 @@ This is the content of the callout. It can contain **bold**, _italics_, and othe
 
 Displays reusable information about a UN Resolution.
 
-```md
+```jsx
 <Resolution name="S/RES/1540" />
 ```
 
@@ -213,7 +211,7 @@ Displays reusable information about a UN Resolution.
 
 Displays reusable information about a treaty or other legal instrument. Participant data is sourced from the [United Nations Treaty Collection](https://treaties.un.org/Pages/Home.aspx?clang=_en) and updated weekly. We currently treat all UN states, Niue, and the Cook Islands as potential members in all treaties.
 
-```md
+```jsx
 <Treaty name="cwc" />
 ```
 
@@ -225,7 +223,7 @@ Displays reusable information about a treaty or other legal instrument. Particip
 
 Displays reusable information about an institution.
 
-```md
+```jsx
 <Institution name="opcw" />
 ```
 
@@ -264,7 +262,7 @@ Display an interactive quiz.
 
 Display a link to a related learning unit or chapter.
 
-```md
+```jsx
 <Related unit="lu-02" chapter="2" />
 ```
 
