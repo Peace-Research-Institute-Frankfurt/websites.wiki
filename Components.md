@@ -67,7 +67,7 @@ Display an image.
 
 ### Props
 
-- `size` **(Required):** How big should the image appear in the layout? Possible values are `tiny`, `medium`, `large`, and `huge`.
+- `size` **(Required):** How big should the image appear in the layout? Possible values are `tiny`, `medium`, `large`, `huge`, `leftMargin`, and `rightMargin`.
 - `src` **(Required)**: The name of an image in the learning unit’s `assets` folder
 - `alt` **(Required)**: Short, visual description of the image. If you're new to writing alt text, [this article](https://www.maxkohler.com/posts/everything-i-know-about-alt-text/) is a good reference.
 - `caption`
