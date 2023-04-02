@@ -14,6 +14,8 @@ You can embed a variety of interactive components in your markdown content to ma
 
 ## General Markdown Content
 
+Our system supports [basic Markdown syntax](https://www.markdownguide.org/cheat-sheet/), plus tables and footnotes. For images and quotes use the [Figure](#figure) and [Quote](#quote) components instead of the built-in Markdown syntax.
+
 ## Lecture Video
 
 ```jsx
