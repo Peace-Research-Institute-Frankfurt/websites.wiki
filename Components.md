@@ -181,7 +181,7 @@ Render arbitrary markdown content in a collapsible box.
 
 ## Resolution
 
-Displays reusable information about a UN Resolution. See [Data](/data) for information about data sources.
+Displays reusable information about a UN Resolution. See [Data](../Data) for information about data sources.
 
 ```jsx
 <Resolution name="S/RES/1540" />
@@ -193,7 +193,7 @@ Displays reusable information about a UN Resolution. See [Data](/data) for infor
 
 ## Treaty
 
-Displays reusable information about a treaty or other legal instrument. We currently treat all UN states, Niue, and the Cook Islands as potential members in all treaties. See [Data](/data) for information about data sources.
+Displays reusable information about a treaty or other legal instrument. We currently treat all UN states, Niue, and the Cook Islands as potential members in all treaties. See [Data](../Data) for information about data sources.
 
 ```jsx
 <Treaty name="cwc" />
@@ -205,7 +205,7 @@ Displays reusable information about a treaty or other legal instrument. We curre
 
 ## Institution
 
-Displays reusable information about an institution. See [Data](/data) for information about data sources.
+Displays reusable information about an institution. See [Data](../Data) for information about data sources.
 
 ```jsx
 <Institution name="opcw" />
