@@ -195,7 +195,7 @@ Displays reusable information about a UN Resolution. See [Data](Data) for inform
 
 ## Treaty
 
-Displays reusable information about a treaty or other legal instrument. We currently treat all UN states, Niue, and the Cook Islands as potential members in all treaties. See [Data](../Data) for information about data sources.
+Displays reusable information about a treaty or other legal instrument. We currently treat all UN states, Niue, and the Cook Islands as potential members in all treaties. See [Data](Data) for information about data sources.
 
 ```jsx
 <Treaty name="cwc" />
@@ -207,7 +207,7 @@ Displays reusable information about a treaty or other legal instrument. We curre
 
 ## Institution
 
-Displays reusable information about an institution. See [Data](../Data) for information about data sources.
+Displays reusable information about an institution. See [Data](Data) for information about data sources.
 
 ```jsx
 <Institution name="opcw" />
