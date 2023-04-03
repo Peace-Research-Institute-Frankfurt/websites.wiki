@@ -183,7 +183,7 @@ Render arbitrary markdown content in a collapsible box.
 
 ## Resolution
 
-Displays reusable information about a UN Resolution. See [Data](../Data) for information about data sources.
+Displays reusable information about a UN Resolution. See [Data](Data) for information about data sources.
 
 ```jsx
 <Resolution name="S/RES/1540" />
