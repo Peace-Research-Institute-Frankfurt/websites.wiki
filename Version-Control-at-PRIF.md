@@ -23,7 +23,7 @@ We use the git command line interface (_git-cli_) by default (meaning our docume
 
 ## Using Git and Github
 
-- Open the command line by searching for "Terminal" in the Start Menu (Windows) or App Launcher (Mac). Then, use `cd` and `ls` to navigate to your projects directory. [^1]
+- Open the command line and use `cd` and `ls` to navigate to your projects directory. (If you've never used the command line, I've [written a few words about it here](https://ucw.maxkohler.com/chapters/tools/#the-command-line))
 - Use `cd` and `ls` to navigate to the folder where keep your work files
 - Run `git clone <URL>` to download a copy of your project's repo (replace `<URL>` with your repo's URL). You can try out this step with our demo repo at `https://github.com/Peace-Research-Institute-Frankfurt/git-tutorial.git`. This will create a new folder named after your project's repository. You only have to do this once, when you first start working on a project.
 - Use `cd` to navigate into the newly-created folder
@@ -37,11 +37,10 @@ We use the git command line interface (_git-cli_) by default (meaning our docume
 ### Common Errors
 
 - `Error: Updates were rejected because the tip of your current branch is behind...` when trying to `push`: This means someone else has made changes to the remote while you were working. Run `git pull` to incorporate the remote changes before pushing again.
-- `Error: Please tell me who you are...` when trying to `commit`: This means you haven't set an identity to which your commits should be attributed. You can fix this by running `git config --global user.name "<your name>"` and ` git config --global user.email "<your email>"`. You should use the same email you used to sign up to Github. [^2]
+- `Error: Please tell me who you are...` when trying to `commit`: This means you haven't set an identity to which your commits should be attributed. You can fix this by running `git config --global user.name "<your name>"` and ` git config --global user.email "<your email>"`. You should use the same email you used to sign up to Github. Also see [this guide](https://docs.github.com/en/pull-requests/committing-changes-to-your-project/troubleshooting-commits/why-are-my-commits-linked-to-the-wrong-user).
 
-## More 
+## Further Reading
 
-For more information about Git, including how to set up new repositories from scratch, how to use branching histories, and more, refer to _Pro Git_ (Chacon/Straub, 2014), available free at [git-scm.com/book/en/v2](https://git-scm.com/book/en/v2). If you'd like a more approachable text, _[Git for Humans](https://abookapart.com/products/git-for-humans)_ (Demaree, 2016) is a good one. For more on the command line, you might enjoy _[Working the Command Line](https://abookapart.com/products/working-the-command-line)_ (Sharp, 2016).
-
-[^1]: If you've never used the command line, I've [written a few words about it here](https://ucw.maxkohler.com/chapters/tools/#the-command-line).
-[^2]: For more information about troubleshooting your Github commit identity, see [this guide](https://docs.github.com/en/pull-requests/committing-changes-to-your-project/troubleshooting-commits/why-are-my-commits-linked-to-the-wrong-user).
+- For a comprehensive treatment of git and version control generally, refer to _[Pro Git](https://git-scm.com/book/en/v2)_ (Chacon/Straub, 2014).
+- If you'd like a more approachable text, _[Git for Humans](https://abookapart.com/products/git-for-humans)_ (Demaree, 2016) is a good one.
+- For more on the command line, see _[Working the Command Line](https://abookapart.com/products/working-the-command-line)_ (Sharp, 2016).
