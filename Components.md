@@ -1,16 +1,16 @@
 You can embed a variety of interactive components in your markdown content to make things more interesting. Note that not all components are available on all products.
 
-| Component                       | eLearning | New Work | CNTR Monitor |
-| ------------------------------- | --------- | -------- | ------------ |
-| [Lecture Video](#lecture-video) | Yes       | No       | n/a          |
-| [Details](#details)             | Yes       | No       | n/a          |
-| [Flip Cards]()                  | Yes       | No       | n/a          |
-| [Term](#term)                   | Yes       | No       | n/a          |
-| [Figure](#figure)               | Yes       | Yes      | n/a          |
-| [Related](#related)             | Yes       | No       | n/a          |
-| [Treaty](#treaty)               | Yes       | No       | n/a          |
-| [Resolution](#resolution)       | Yes       | No       | n/a          |
-| [Institution](#institution)     | Yes       | No       | n/a          |
+| Component                       | eLearning | New Work | PRIF Review | CNTR Monitor |
+| ------------------------------- | --------- | -------- | ------------|------------- |
+| [Lecture Video](#lecture-video) | Yes       | No       | n/a         |n/a           |
+| [Details](#details)             | Yes       | No       | n/a         |n/a           |
+| [Flip Cards]()                  | Yes       | No       | n/a         |n/a           |
+| [Term](#term)                   | Yes       | No       | n/a         |n/a           |
+| [Figure](#figure)               | Yes       | Yes      | n/a         |n/a           |
+| [Related](#related)             | Yes       | No       | n/a         |n/a           |
+| [Treaty](#treaty)               | Yes       | No       | n/a         |n/a           |
+| [Resolution](#resolution)       | Yes       | No       | n/a         |n/a           |
+| [Institution](#institution)     | Yes       | No       | n/a         |n/a           |
 
 ## General Markdown Content
 
