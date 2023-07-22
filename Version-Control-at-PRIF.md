@@ -4,13 +4,13 @@ Version control is a general term for a category of software and working practic
 
 For projects with fewer collaborators and shorter timetables (like a journal article), this can often be achieved with general productivity tools like Word, Dropbox, or Google Drive. But for projects involving dozens or hundreds of people, thousands of files, and many thousands of cumulative changes (such as our eLearning project, your phone's operating system, or _Facebook_), a dedicated version control system (VCS) is needed.
 
-The version control workflow generally looks like this:
+Working with a VCS generally looks like this:
 
 - You start with a folder containing all your project files (this is called a _repository_ or _repo_).
 - You make changes to those files as you normally would.
 - You select some or all of your changes (this is called _staging_)
-- You _commit_ them, along with a written description of your changes, to your project's permanent history.
-- When you work on a team, you synchronise your _repo_ with a copy on a shared server (this is called _pushing_), so your colleagues can in turn download (_pull_) those changes to their computers. _Pushing_ may also trigger automated workflows to check your work, send notifications, or (in our case) publish them to the website.
+- You _commit_ your staged changes, along with a written description, to your project's permanent history.
+- When you work on a team, you synchronise your repo with a copy on a shared server (this is called _pushing_), so your colleagues can in turn download (_pull_) those changes to their computers. Pushing may also trigger automated workflows to check your work, send notifications, or (in our case) publish them to the website.
 
 ## PRIF's Version Control Setup
 
