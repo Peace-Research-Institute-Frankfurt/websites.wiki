@@ -4,14 +4,14 @@ You only need to do these steps once. If you've never worked in a version-contro
 
 ### Required Software
 
-You need the following development tools to work on this repository:
+You need the following tools to work on this repository:
 
-- [Visual Studio Code](https://code.visualstudio.com/) (latest)
-- [Node.js](https://nodejs.org/en) + npm (v18)
+- [Visual Studio Code](https://code.visualstudio.com/) (latest stable)
+- [Node.js](https://nodejs.org/en) + npm (18 LTS)
 - [git](https://git-scm.com/) (latest)
 - [Github Desktop](https://desktop.github.com/) (latest)
 
-Forward this list to IT and have them install the software on your machine before you continue.
+Forward this list to IT and have them install everything on it on your machine before you continue. All of this software is open-source and requires no licensing.
 
 ## Accessing this repo
 
