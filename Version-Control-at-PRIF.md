@@ -34,6 +34,8 @@ We use the git command line interface (_git-cli_) by default (meaning our docume
 - Run `git commit -m "<your message>"` to commit your staged changes. Replace `<your message>` with a short, plain-English statement describing your changes.
 - Run `git push` to sync your repo with the remote.
 
+If you'd to try this in a safe environment, you can either create a new repository in your personal Github account, or use [our tutorial repo](https://github.com/Peace-Research-Institute-Frankfurt/git-tutorial).
+
 ### Common Errors
 
 - `Error: Updates were rejected because the tip of your current branch is behind...` when trying to `push`: This means someone else has made changes to the remote while you were working. Run `git pull` to incorporate the remote changes before pushing again.
