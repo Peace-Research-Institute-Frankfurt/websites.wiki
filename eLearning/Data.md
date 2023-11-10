@@ -10,3 +10,7 @@ This folder contains data that powers our maps, graphs, and other visualisations
 | Countries             | `countries.json`            |                                                                                                                                                               | Manual                                            |
 | Embed Providers       | `embed-providers.json`      |                                                                                                                                                               | Manual                                            |
 | Licenses              | `licenses.json`             |                                                                                                                                                               | Manual                                            |
+
+## References
+
+- [Git Scraping](https://simonwillison.net/2020/Oct/9/git-scraping/)
