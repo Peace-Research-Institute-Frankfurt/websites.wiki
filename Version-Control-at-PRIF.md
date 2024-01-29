@@ -10,7 +10,7 @@ Working with a VCS generally looks like this:
 - You make changes to those files as you normally would.
 - You select some or all of your changes (this is called _staging_)
 - You _commit_ your staged changes, along with a written description, to your project's permanent history.
-- When you work on a team, you synchronise your repo with a copy on a shared server (this is called _pushing_), so your colleagues can in turn download (_pull_) those changes to their computers. Pushing may also trigger automated workflows to check your work, send notifications, or (in our case) publish them to the website.
+- When you work on a team, you synchronise your repo with a copy on a shared server (this is called _pushing_), so your colleagues can in turn download (_pull_) your changes and continue working with them. Pushing may also trigger automated workflows to check your work, send notifications, or (in our case) publish them to the web.
 
 ## PRIF's Version Control Setup
 
