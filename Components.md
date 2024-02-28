@@ -466,3 +466,159 @@ import MapExampleCountries from '../../data/map-example-countries.csv';
 Following column names are mandatory:
 - `name`: serves as the identifier for a pie piece
 - `value`: column will be used to calculate the pie piece size.
+
+## LayeredMap (Coming Soon)
+
+The Layered Map component is a customizable React component that allows you to display a world map with various data layers. It can overlay different types of information on the map, such as country statistics and markers.
+
+- Display a world map as a base layer.
+- Add multiple data layers to the map.
+- Currently supports two types of data layers: "CountryStatisticsLayer" and "MarkerLayer".
+
+```jsx
+
+<LayeredMap
+    centerLat={30} // map center latitude
+    centerLong={0} // map center longitude
+    mapScale={10} // map scale (zoomed in)
+    legendPosition="top-right" // Legend position
+    title="My Custom Map" // Map title
+    description="This is a custom map with data layers." // Map description
+    legendTitle="Legend" // Legend title
+>
+    {/* Add data layer components here */}
+</LayeredMap>
+```
+
+### Props
+
+-  `children` | Type: React Component(s)
+    -   The `children` should contain one or more of the specified data layer components. These data layer components will be layered on top of the base map. Other types of components will not be rendered.
+   
+
+-  `centerLat` | Type: Number | Default: 0
+    -   Sets the latitude (vertical position) at which the map should be centered.
+
+
+-  `centerLong` | Type: Number | Default: 0
+    -   Sets the longitude (horizontal position) at which the map should be centered.
+
+
+-  `mapScale` | Type: Number | Default: 1
+    -   Specifies the scale or zoom level of the map. The higher the value the more it is zoomed in.
+
+
+-  `legendPosition` | Type: String | Default: 'top-left'
+    -   Determines the position of the legend on the map. You can set it to one of the following values: 'top-left', 'top-right', 'bottom-left', or 'bottom-right'.
+
+
+-  `title` | Type: String
+    -   An optional map title for accessibility purposes. This title will be read by a screen reader, but is not visible.
+
+
+-  `description` | Type: String
+    -   An optional map description for accessibility purposes. This description will be read by a screen reader, but is not visible.
+
+
+-  `legendTitle` | Type: String
+    -   An optional legend title for accessibility purposes. This description will be read by a screen reader, but is not visible.
+
+## DataLayers
+ 
+### CountryStatisticsLayer
+The `CountryStatisticsLayer` can be used within the `LayeredMap` component. This component provides the capability to color countries on the map based on given values from a data source, which can be either JSON or CSV format.
+```jsx
+import MapExampleCountries from '../../data/map-example-countries.csv';
+
+<LayeredMap>
+    <CountryStatisticsLayer
+        data={MapExampleData}
+        statisticsGroupName='Population Percentage'
+        legendSize={4}
+        roundLegendValues={false}
+        projection="mercator"
+        renderLegend={true}
+        colorRangeStart='#FF5733'
+        colorRangeEnd='#33FF57'
+    />
+</LayeredMap>
+```
+
+### Props
+
+The `CountryStatisticsLayer` component accepts the following props:
+
+- `data` (Required) | Type: JSON or CSV data source
+    -    The `data` prop is required and is used to provide the statistical data that will be used to determine the colors of countries on the map.
+
+
+- `statisticsGroupName` (Required) | Type: String
+    -    The `statisticsGroupName` prop is required and serves as the label for the legend.
+
+
+-  `legendSize` | Type: Number | Default: 5
+    -    The `legendSize` prop specifies the number of distinct categories or values that will be represented in the legend.
+
+    
+-  `roundLegendValues` | Type: Boolean | Default: true
+    -    When set to `true`, the `roundLegendValues` prop rounds the legend values to whole numbers.
+
+
+-  `colorRangeStart` | Type: String (Hexadecimal color code) | Default: '#97aabd'
+    -    The `colorRangeStart` prop specifies the starting color in the gradient range that will be used for coloring countries on the map and inside the legend steps.
+
+
+-  `colorRangeEnd` | Type: String (Hexadecimal color code) | Default: '#274868'
+    -    The `colorRangeEnd` prop specifies the ending color in the gradient range that will be used for coloring countries on the map and inside the legend steps.
+
+
+### Data Format
+| name           | ISO_A3_EH | value |
+|----------------|-----------|-------|
+| United Kingdom | GBR       | 68    |
+| Germany        | DEU       | 22    |
+| Ghana          | GHA       | 45    |
+
+Following column names are mandatory:
+- `ISO_A3_EH`: serves as the identifier for a specific country
+- `value`: column will be used to display in the statistic
+
+
+### MarkerLayer
+The `MarkerLayer` can be used within the `LayeredMap` component. This component provides the capability displaying multiple markers on the map.
+```jsx
+import MapExampleLocations from '../../data/map-example-locations.csv';
+
+<LayeredMap>
+    <MarkerLayer
+        markerGroupName='Lorem Ipsum Kraftwerke'
+        data={MapExampleLocations}
+    />
+</LayeredMap>
+```
+
+### Props
+
+The `MarkerLayer` component accepts the following props:
+
+1.  `markerGroupName` (Required) | Type: String
+    -   The `markerGroupName` prop is required and serves as the label for the legend.
+
+
+2.  `data` (Required) | Type: JSON or CSV data source
+    -   The data prop is required and is used to provide the location data of the markers.
+
+
+### Data Format
+| Name           | lat           | long          |
+|----------------|---------------|---------------|
+| Dombarovskiy   | 51°01'27.29"N | 59°47'58.11"E | 
+| Uzhur          | 55°16'05.74"N | 89°44'50.15"E | 
+| Kozel’sk       | 53°56'37.77"N | 35°46'10.36"E | 
+
+
+Following column names are mandatory:
+- `lat`: The latitude coordinate of the marker.
+- `long`: The longitude coordinate of the marker.
+
+`The longitude and latitude values need to be either a DD (Decimal Degrees) or DMS (Decimal, Minutes, Seconds) format.`
