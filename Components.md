@@ -259,3 +259,210 @@ Display a link to a related learning unit or chapter.
 - `chapter`: Index of the related chapter.
 
 To link to a unit as a whole, omit the `chapter` parameter.
+
+## BarGraph (Coming soon)
+
+The `BarGraph` component creates bar charts. It is ideal for displaying data that is categorized along the x-axis and represented as bars along the y-axis.
+
+
+```jsx
+import ChartExampleTemperatureReduced from '../../data/charts-example-temperature-reduced.csv';
+
+<BarGraph
+    data={ChartExampleTemperatureReduced}
+    xAxis={'date'}
+    xAxisTitle={'Date'}
+    yAxisTitle={'temperature (in °C)'}
+    series={['Austin','San Francisco']}
+    colorRangeStart='#FF5733'
+    colorRangeEnd='#33FF57'
+    maxValue={100}
+    title={"Example title"}
+    description={"Example description"}
+    legendTitle={'Example legend title'}
+/>
+
+```
+
+### Props:
+
+- `data` (Required) | Type: JSON or CSV data source 
+  - Data source for the chart. ( Type: JSON or CSV data source)
+
+- `xAxis` | Type: String 
+  - The data property (column) to be used on the x-axis. If this is not set, the first property (column) of the data source is used.
+
+- `xAxisTitle` | Type: String 
+  - Title for the x-axis.
+
+- `yAxisTitle` | Type: String 
+  - Title for the y-axis.
+
+- `series` | Type: Array 
+  - Data properties (columns) to be read. If this is not set all the properties on the data source will be displayed.
+
+- `colorRangeStart` | String (Hexadecimal color code) | Default: '#6889a1'
+    - Starting color for bar color scale.
+
+- `colorRangeEnd` | String (Hexadecimal color code) | Default: '#203b54'
+    - Ending color for bar color scale.
+
+- `maxValue` | Type: Number
+    - Maximum value for the y-axis.
+
+- `title` | Type: String
+    - An optional chart title for accessibility purposes. This title will be read by a screen reader, but is not visible.
+
+- `description` | Type: String
+    - An optional chart description for accessibility purposes. This description will be read by a screen reader, but is not visible.
+
+- `legendTitle` | Type: String
+    - An optional chart legend title for accessibility purposes. This chart legend title will be read by a screen reader, but is not visible.
+
+### Data Format:
+| date       | New York | San Francisco | Austin |
+|------------|----------|---------------|--------|
+| 2011-10-01 | 63.4     | 62.7          | 72.2   |
+| 2011-10-02 | 58.0     | 59.9          | 67.7   |
+| 2011-10-03 | 53.3     | 59.1          | 69.4   |
+| 2011-10-04 | 55.7     | 58.8          | 68.0   |
+| 2011-10-05 | 64.2     | 58.7          | 72.4   |
+| 2011-10-06 | 58.8     | 57.0          | 77.0   |
+| 2011-10-07 | 57.9     | 56.7          | 82.3   |
+| ...        | ...     | ...          | ...   |
+
+In this example the `date` column would be used as the x-axis unless another name is given via the `xAxis`property.
+The other columns will be displayed as the bars.
+
+
+
+## LineChart (Coming soon)
+
+The `LineChart` component is designed to create line charts. It is suitable for displaying data over a continuous range, such as time series data.
+
+
+```jsx
+import ChartExampleTemperatureReduced from '../../data/charts-example-temperature-reduced.csv';
+
+<LineChart
+    data={ChartExampleTemperatureReduced}
+    xAxis={'date'}
+    xAxisTitle={'time'}
+    yAxisTitle={'temperature (°F)'}
+    series={['Austin','San Francisco']}
+    colorRangeStart='#FF5733'
+    colorRangeEnd='#33FF57'
+    xAxisDateOptions={{
+        year: "numeric",
+        month: "numeric",
+    }}
+    title={"Example title"}
+    description={"Example description"}
+    legendTitle={'Example legend title'}
+/>
+
+```
+
+### Props:
+
+- `data` (Required) | Type: JSON or CSV data source
+    - Data source for the chart. ( Type: JSON or CSV data source)
+    - The column used for the xAxis must contain either a Number or a date in the following format: yyyy-mm-dd
+
+- `xAxis` | Type: String
+    - The data property (column) to be used on the x-axis. If this is not set, the first property (column) of the data source is used.
+
+- `xAxisTitle` | Type: String
+    - Title for the x-axis.
+
+- `yAxisTitle` | Type: String
+    - Title for the y-axis.
+
+- `series` | Type: Array
+    - Data properties (columns) to be read. If this is not set all the properties on the data source will be displayed.
+
+- `colorRangeStart` | String (Hexadecimal color code) | Default: '#6889a1'
+    - Starting color for line color scale.
+
+- `colorRangeEnd` | String (Hexadecimal color code) | Default: '#203b54'
+    - Ending color for line color scale.
+
+- `xAxisDateOptions` |  Type: Object | Default: { month: 'long' } 
+  - Options for formatting dates on the x-axis. 
+  - The object can contain the properties:
+    - weekday -> long, short, narrow
+    - year -> numeric, 2-digit
+    - month -> numeric, 2-digit, long, short, narrow
+    - day -> numeric, 2-digit
+
+- `title` | Type: String
+    - An optional chart title for accessibility purposes. This title will be read by a screen reader, but is not visible.
+
+- `description` | Type: String
+    - An optional chart description for accessibility purposes. This description will be read by a screen reader, but is not visible.
+
+- `legendTitle` | Type: String
+    - An optional chart legend title for accessibility purposes. This chart legend title will be read by a screen reader, but is not visible.
+
+### Data Format:
+| date       | New York | San Francisco | Austin |
+|------------|----------|---------------|--------|
+| 2011-10-01 | 63.4     | 62.7          | 72.2   |
+| 2011-10-02 | 58.0     | 59.9          | 67.7   |
+| 2011-10-03 | 53.3     | 59.1          | 69.4   |
+| 2011-10-04 | 55.7     | 58.8          | 68.0   |
+| 2011-10-05 | 64.2     | 58.7          | 72.4   |
+| 2011-10-06 | 58.8     | 57.0          | 77.0   |
+| 2011-10-07 | 57.9     | 56.7          | 82.3   |
+| ...        | ...     | ...          | ...   |
+
+In this example the `date` column would be used as the x-axis, unless another name is given via the `xAxis` property.
+The other columns will be displayed as the lines.
+
+## PieChart (Coming soon)
+
+The `PieChart` component is designed to create pie charts. It is useful for displaying data as a part of a whole, where each category represents a portion of the whole.
+
+
+```jsx
+import MapExampleCountries from '../../data/map-example-countries.csv';
+
+<PieChart
+    data={MapExampleCountries}
+    title={"Example title"}
+    description={"Example description"}
+    legendTitle={'Example legend title'}
+/>
+
+```
+
+### Props:
+
+- `data` (Required) | Type: JSON or CSV data source
+  - Data source for the chart. ( Type: JSON or CSV data source)
+  
+- `colorRangeStart` | String (Hexadecimal color code) | Default: '#6889a1'
+  - Starting color for pie color scale.
+
+- `colorRangeEnd` | String (Hexadecimal color code) | Default: '#203b54'
+  - Ending color for pie color scale.
+
+- `title` | Type: String
+  - An optional chart title for accessibility purposes. This title will be read by a screen reader, but is not visible.
+
+- `description` | Type: String
+  - An optional chart description for accessibility purposes. This description will be read by a screen reader, but is not visible.
+
+- `legendTitle` | Type: String
+  - An optional chart legend title for accessibility purposes. This chart legend title will be read by a screen reader, but is not visible.
+
+### Data Format:
+| name           | ISO_A3_EH | value |
+|----------------|-----------|-------|
+| United Kingdom | GBR       | 68    |
+| Germany        | DEU       | 22    |
+| Ghana          | GHA       | 45    |
+
+Following column names are mandatory:
+- `name`: serves as the identifier for a pie piece
+- `value`: column will be used to calculate the pie piece size.
