@@ -1,39 +1,153 @@
-# Deployment
-|URL|Build Status|
-|---|-----------------|
-| [monitor.cntrarmscontrol.org](https://monitor.cntrarmscontrol.org/)   | [![Netlify Status](https://api.netlify.com/api/v1/badges/e20bc7bc-3b8f-42e0-bcfc-d36721be2bf0/deploy-status)](https://app.netlify.com/sites/cntr-monitor/deploys)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+# Introduction
+
+| URL                                                                 | Build Status                                                                                                                                                      |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [monitor.cntrarmscontrol.org](https://monitor.cntrarmscontrol.org/) | [![Netlify Status](https://api.netlify.com/api/v1/badges/e20bc7bc-3b8f-42e0-bcfc-d36721be2bf0/deploy-status)](https://app.netlify.com/sites/cntr-monitor/deploys) |
 
 # Content Model
-## Issue
+
+The site is made up for five separate content types (_Issues_, _Posts_, _Terms_, _Authors_, and _Pages_) and localised into two languages (English and German). All content is stored in the form of MDX files in the `/content` directory, which is structured as follows:
+
+```
+├─ content/
+   ├─ [language]/
+      ├─ pages/
+      ├─ terms/
+      ├─ issues/
+         ├─ [year]/
+            ├─ assets/ TK
+            ├─ posts/
+            ├─ authors/
+            ├─ index.mdx
+```
+
+## Issues
+
+Issues correspond to single editions of the CNTR Monitor, as they appear in print.
+
+To set up a new issue, create a new folder inside the language directory (typically named after the issue number). Then, create two folders named `posts` and `authors` and a file called `index.mdx` inside the new folder.
+
+```diff
+├─ [language]
+   ├─ issues
++     ├─ 2025/
++        ├─ posts/
++        ├─ authors/
++        ├─ index.mdx
+```
+
+Use frontmatter in `index.mdx` to set the new issue's title, year, cover image, and other meta information. The following frontmatter fields are supported:
+
+- `order`: String (required)
+- `title`: String (required)
+- `year`: Number (required)
+- `intro`: String (optional)
+- `color`: String (optional). Set a featured colour for the issue. Light and dark shades will be generated automatically and used throughout the issue and post views. Supports all [CSS colour formats](https://developer.mozilla.org/en-US/docs/Web/CSS/color).
+- `cover_image`: String (optional)
+- `cover_caption`: String (optional)
+- `cover_credit`: String (optional)
+- `cover_alt`: String (optional)
+- `download_url`: String (optional)
+
+Here's an example of a well-formed `index.mdx` file:
+
+```md
+---
+order: 1
+title: "This is the issue title"
+year: 2024
+intro: "The introduction goes here"
+color: #b634ef
+---
+```
+
+## Posts
+
+It's a good idea to give your posts filenames starting with numbers so they appear in the right order in your code editor. Otherwise, the filename has no effect.
+
+```diff
+├─ [language]
+   ├─ issues
+      ├─ [year]/
+        ├─ posts/
++         ├─ 1-post-title.mdx
+        ├─ authors/
+        ├─ assets/
+        ├─ index.mdx
+```
+
+Use frontmatter to set the post's title, introduction, and other meta data. The following frontmatter fields are supported:
+
+- `order`: Number (required). Used to determine where the post appears in the posts list in the issue view.
+- `eyebrow`: String (optional)
+- `title`: String (required)
+- `intro`: String (optional). Appears in the post header in large type in the posts list in the issue view, unless `teaser` is set.
+- `teaser`: String (optional). Appears in the posts list in the issue view. If not set, `intro` is used instead.
+- `category`: String (optional). Used to determine subdivisions in the post list in the issue view.
+- `tags` List of strings (optional): Used to surface post in search results
+- `authors`: List of `author_id`s (optional). References the post's authors so their names, bios, and other information can be displayed.
+
+Use the body to add the post's content. In addition to standard markdown formatting, posts support MDX components for images, callouts, term definitions, and other rich content. See [MDX Components](#mdx-components) for a list of available components.
+
+Here's an example of a well-formed post file:
+
+```md
+---
+order: 3
+title: "This is the post title"
+intro: "The introduction goes here"
+category: "Analysis"
+tags:
+  - Tag A
+  - Tag B
+authors:
+  - jane-doe
+---
+
+This is the post body. It supports standard markdown features like _emphasis_, [links](https://example.com) and footnotes [^1], as well as custom MDX components:
+
+<Term t="my-term-id">This is an inline term definition</Term>
+
+[^1]: This is the footnote content
+```
+
+## Terms
+
+Terms are global to the entire site: There is only set of terms data per language, and all posts in all issues have access to it. All terms in the current language automatically appear on the terms page and become available to the `<Term/>` component.
 
 The following frontmatter fields are supported:
 
-- `title`
-- `intro`
-- `order`
-- `color`
+- `title`: String (required)
+- `term_id`: String (required). Used to reference the term in the [`<Term/>`](#term) component. Must be unique.
 
-## Post
+The body of the file contains the term's definition. Standard markdown formatting is supported, MDX components are not.
+
+## Authors
 
 The following frontmatter fields are supported:
 
-- `title`
-- `intro`
-- `order`
-- `tags`
+- `name`: String (required)
+- `author_id`: String (required): Used to reference authors in [posts](#post) frontmatter. Must be unique.
+
+The body of the file contains the author's bio and related information. Standard markdown formatting is supported, MDX components are not.
+
+## Pages
+
+The following frontmatter fields are supported:
+
+- `order`: Number (required). Used to Determine where the page appears in the footer menu.
+- `title`: String (required). Used to determine the page's URL.
+
+# MDX Components
+
+All standard markdown components, including headlines, lists, emphasis, links, and footnotes are supported.
+
+## Callout
 
 ## Term
 
-The following frontmatter fields are supported:
-
-- `title`
-- `term_id`
-
-## Page
-
-# Components
-
-All standard markdown components are supported.
-
-## Callout
 ## Figure
+
+## TermsList
+
+Used to display a list of all terms (grouped by initials) on the terms page.
