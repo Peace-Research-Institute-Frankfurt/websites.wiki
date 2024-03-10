@@ -63,7 +63,9 @@ color: #b634ef
 
 ## Posts
 
-It's a good idea to give your posts filenames starting with numbers so they appear in the right order in your code editor. Otherwise, the filename has no effect.
+Posts are the individual articles inside each issue.
+
+To add a new post, create a new file inside the issue's `posts.` folder. It's a good idea to give your posts filenames starting with numbers so they appear in the right order in your code editor. Otherwise, the filename has no effect.
 
 ```diff
 ├─ [language]
@@ -113,9 +115,24 @@ This is the post body. It supports standard markdown features like _emphasis_, [
 
 ## Terms
 
-Terms are global to the entire site: There is only set of terms data per language, and all posts in all issues have access to it. All terms in the current language automatically appear on the terms page and become available to the `<Term/>` component.
+Terms are abbreviations and technical terms that might benefit from explanation outside an individual post. They are global to the entire site: There is only set of terms data shared among all posts in a given language.
 
-The following frontmatter fields are supported:
+To add a new term, create a `.mdx` inside the `terms/` folder.
+
+```diff
+├─ [language]
+   ├─ issues
+      ├─ [year]/
+        ├─ posts/
+        ├─ authors/
+        ├─ assets/
+        ├─ terms/
++          ├─ my-term.mdx
+        ├─ index.mdx
+```
+
+
+Use the frontmatter to set the term's meta data. The following frontmatter fields are supported:
 
 - `title`: String (required)
 - `term_id`: String (required). Used to reference the term in the [`<Term/>`](#term) component. Must be unique.
@@ -123,7 +140,6 @@ The following frontmatter fields are supported:
 The body of the file contains the term's definition. Standard markdown formatting is supported, MDX components are not.
 
 ## Authors
-
 The following frontmatter fields are supported:
 
 - `name`: String (required)
@@ -133,21 +149,28 @@ The body of the file contains the author's bio and related information. Standard
 
 ## Pages
 
+To add a new page, create a `.mdx` inside the `pages/` folder.
+
+```diff
+├─ [language]
+   ├─ pages
++     ├─ my-page.mdx
+```
+
+
 The following frontmatter fields are supported:
 
 - `order`: Number (required). Used to Determine where the page appears in the footer menu.
 - `title`: String (required). Used to determine the page's URL.
+- `intro`: String (optional)
+
+The body of the file contains the page content. Standard markdown formatting and custom MDX components are supported.
 
 # MDX Components
 
-All standard markdown components, including headlines, lists, emphasis, links, and footnotes are supported.
-
-## Callout
-
-## Term
-
-## Figure
-
-## TermsList
-
-Used to display a list of all terms (grouped by initials) on the terms page.
+- [`<Figure>`](https://github.com/Peace-Research-Institute-Frankfurt/websites/wiki/Components#figure)
+- [`<Quote/>`](https://github.com/Peace-Research-Institute-Frankfurt/websites/wiki/Components#term)
+- [`<Callout>`](https://github.com/Peace-Research-Institute-Frankfurt/websites/wiki/Components#callout)
+- `<Aside>`
+- [`<Term/>`](https://github.com/Peace-Research-Institute-Frankfurt/websites/wiki/Components#term)
+- `<TermsList>`
