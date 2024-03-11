@@ -10,12 +10,12 @@ The site is made up for five separate content types (_Issues_, _Posts_, _Terms_,
 
 ```
 ├─ content
+   ├─ assets
    ├─ [language]
       ├─ pages
       ├─ terms
       ├─ issues
          ├─ [year]
-            ├─ assets
             ├─ posts
             ├─ authors
             ├─ index.mdx
@@ -31,7 +31,6 @@ To set up a new issue, create a new folder inside the language directory (typica
 ├─ [language]
    ├─ issues
 +     ├─ 2025
-+        ├─ assets
 +        ├─ authors
 +        ├─ terms
 +        ├─ posts
@@ -40,16 +39,16 @@ To set up a new issue, create a new folder inside the language directory (typica
 
 Use frontmatter in `index.mdx` to set the new issue's title, year, cover image, and other meta information. The following frontmatter fields are supported:
 
-- `order`: String (required)
-- `title`: String (required)
-- `year`: Number (required)
+- `order`: String (required). Used to determine where the issue appears in the archive.
+- `year`: Number (required). Publication year as a four-digit integer, used to determine the issue's URL.
+- `title`: String (required).
 - `intro`: String (optional)
 - `color`: String (optional). Set a featured colour for the issue. Light and dark shades will be generated automatically and used throughout the issue and post views. Supports all [CSS colour formats](https://developer.mozilla.org/en-US/docs/Web/CSS/color).
-- `cover_image`: String (optional)
+- `cover_image`: String (optional). Must reference an image file in the `assets` folder.
+- `cover_alt`: String (optional). Short, visual description of the `cover_image`. Required for accessibility.
 - `cover_caption`: String (optional)
 - `cover_credit`: String (optional)
-- `cover_alt`: String (optional)
-- `download_url`: String (optional)
+- `download_url`: String (optional). Direct download link to the issue's PDF version.
 
 Here's an example of a well-formed `index.mdx` file:
 
@@ -60,6 +59,10 @@ title: "This is the issue title"
 year: 2024
 intro: "The introduction goes here"
 color: #b634ef
+cover_image: "assets/circuit.jpg"
+cover_caption: "Hier steht die Bildunterschrift"
+cover_credit: "Name Surname / NASA"
+download_url: "https://www.hsfk.de/fileadmin/HSFK/hsfk_downloads/prif-jahresbericht_2022_download.pdf"
 ---
 ```
 
@@ -73,7 +76,6 @@ To add a new post, create a new file inside the issue's `posts.` folder. It's a 
 ├─ [language]
    ├─ issues
       ├─ [year]/
-        ├─ assets
         ├─ authors
         ├─ terms
         ├─ posts
@@ -126,7 +128,6 @@ To add a new term, create a `.mdx` inside the `terms/` folder.
 ├─ [language]
    ├─ issues
       ├─ [year]/
-        ├─ assets
         ├─ authors
         ├─ terms
 +          ├─ my-term.mdx
@@ -137,9 +138,18 @@ To add a new term, create a `.mdx` inside the `terms/` folder.
 Use the frontmatter to set the term's meta data. The following frontmatter fields are supported:
 
 - `title`: String (required)
-- `term_id`: String (required). Used to reference the term in the [`<Term/>`](#term) component. Must be unique.
+- `term_id`: String (required). Used to reference the term in the [`<Term/>`](#mdx-components) component. Must be unique.
 
-The body of the file contains the term's definition. Standard markdown formatting is supported, MDX components are not.
+The body of the file contains the term's definition. Standard markdown formatting is supported, MDX components are not. Here's an exmaple of a well-formed term file:
+
+```md
+---
+title: Teamarbeit
+term_id: teamarbeit
+---
+
+Teamarbeit bedeutet, gemeinsam Aufgaben zu bewältigen, Probleme zu lösen oder Projekte erfolgreich abzuschließen.
+```
 
 ## Authors
 
@@ -149,7 +159,6 @@ Authors represent people displayed in post's bylines. To add a new author, creat
 ├─ [language]
    ├─ issues
       ├─ [year]
-         ├─ assets
          ├─ authors
 +           ├─ my-author.mdx
          ├─ posts
@@ -161,7 +170,16 @@ The following frontmatter fields are supported:
 - `name`: String (required)
 - `author_id`: String (required): Used to reference authors in [posts](#post) frontmatter. Must be unique.
 
-The body of the file contains the author's bio and related information. Standard markdown formatting is supported, MDX components are not.
+The body of the file contains the author's bio and related information. Standard markdown formatting is supported, MDX components are not. Here's an example of a well-formed author file:
+
+```md
+---
+name: Jane Doe
+author_id: jane-doe
+---
+
+This is the author's bio, containing [links](https://www.example.com) and other formatting.
+```
 
 ## Pages
 
@@ -179,7 +197,7 @@ The following frontmatter fields are supported:
 - `title`: String (required). Used to determine the page's URL.
 - `intro`: String (optional)
 
-The body of the file contains the page content. Standard markdown formatting and custom MDX components are supported.
+The body of the file contains the page content. Standard markdown formatting and MDX components are supported.
 
 # MDX Components
 
