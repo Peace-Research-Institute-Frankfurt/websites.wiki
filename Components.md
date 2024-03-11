@@ -194,15 +194,21 @@ Display an interactive tabs component.
 
 ## Callout
 
-Render arbitrary markdown content in a collapsible box.
+Show notes, warnings, or other important content in an expandable box.
 
-```jsx
-<Callout title="This is the title">This is the content of the callout. It can contain **bold**, _italics_, and other rich text and components.</Callout>
+```md
+<Callout eyebrow="Background" title="This is the title" expandable={false}>
+
+This is the content of the callout. It can contain **bold**, _italics_, and other rich text and components.
+
+</Callout>
 ```
 
 ### Props
 
-- `title` (Optional)
+- `title`: String (Optional)
+- `eyebrow`: String (Optional)
+- `expandable`: Boolean (Optional)
 
 ## Resolution
 
