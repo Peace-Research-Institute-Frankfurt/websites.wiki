@@ -9,15 +9,15 @@
 The site is made up for five separate content types (_Issues_, _Posts_, _Terms_, _Authors_, and _Pages_) and localised into two languages (English and German). All content is stored in the form of MDX files in the `/content` directory, which is structured as follows:
 
 ```
-├─ content/
-   ├─ [language]/
-      ├─ pages/
-      ├─ terms/
-      ├─ issues/
-         ├─ [year]/
-            ├─ assets/ TK
-            ├─ posts/
-            ├─ authors/
+├─ content
+   ├─ [language]
+      ├─ pages
+      ├─ terms
+      ├─ issues
+         ├─ [year]
+            ├─ assets
+            ├─ posts
+            ├─ authors
             ├─ index.mdx
 ```
 
@@ -30,9 +30,11 @@ To set up a new issue, create a new folder inside the language directory (typica
 ```diff
 ├─ [language]
    ├─ issues
-+     ├─ 2025/
-+        ├─ posts/
-+        ├─ authors/
++     ├─ 2025
++        ├─ assets
++        ├─ authors
++        ├─ terms
++        ├─ posts
 +        ├─ index.mdx
 ```
 
@@ -71,10 +73,11 @@ To add a new post, create a new file inside the issue's `posts.` folder. It's a 
 ├─ [language]
    ├─ issues
       ├─ [year]/
-        ├─ posts/
+        ├─ assets
+        ├─ authors
+        ├─ terms
+        ├─ posts
 +         ├─ 1-post-title.mdx
-        ├─ authors/
-        ├─ assets/
         ├─ index.mdx
 ```
 
@@ -123,14 +126,13 @@ To add a new term, create a `.mdx` inside the `terms/` folder.
 ├─ [language]
    ├─ issues
       ├─ [year]/
-        ├─ posts/
-        ├─ authors/
-        ├─ assets/
-        ├─ terms/
+        ├─ assets
+        ├─ authors
+        ├─ terms
 +          ├─ my-term.mdx
+        ├─ posts
         ├─ index.mdx
 ```
-
 
 Use the frontmatter to set the term's meta data. The following frontmatter fields are supported:
 
@@ -140,6 +142,20 @@ Use the frontmatter to set the term's meta data. The following frontmatter field
 The body of the file contains the term's definition. Standard markdown formatting is supported, MDX components are not.
 
 ## Authors
+
+Authors represent people displayed in post's bylines. To add a new author, create a `.mdx` file in the `authors/` folder inside a given issue:
+
+```diff
+├─ [language]
+   ├─ issues
+      ├─ [year]
+         ├─ assets
+         ├─ authors
++           ├─ my-author.mdx
+         ├─ posts
+         ├─ terms
+```
+
 The following frontmatter fields are supported:
 
 - `name`: String (required)
@@ -149,7 +165,7 @@ The body of the file contains the author's bio and related information. Standard
 
 ## Pages
 
-To add a new page, create a `.mdx` inside the `pages/` folder.
+To add a new page, create a `.mdx` inside the `pages/` folder. Pages automatically appear in the footer menu.
 
 ```diff
 ├─ [language]
@@ -157,10 +173,9 @@ To add a new page, create a `.mdx` inside the `pages/` folder.
 +     ├─ my-page.mdx
 ```
 
-
 The following frontmatter fields are supported:
 
-- `order`: Number (required). Used to Determine where the page appears in the footer menu.
+- `order`: Number (required). Used to Ddtermine where the page appears in menus.
 - `title`: String (required). Used to determine the page's URL.
 - `intro`: String (optional)
 
@@ -168,9 +183,29 @@ The body of the file contains the page content. Standard markdown formatting and
 
 # MDX Components
 
-- [`<Figure>`](https://github.com/Peace-Research-Institute-Frankfurt/websites/wiki/Components#figure)
-- [`<Quote/>`](https://github.com/Peace-Research-Institute-Frankfurt/websites/wiki/Components#term)
+## Shared
+
+- [`<Aside>`](https://github.com/Peace-Research-Institute-Frankfurt/websites/wiki/Components#callout)
 - [`<Callout>`](https://github.com/Peace-Research-Institute-Frankfurt/websites/wiki/Components#callout)
-- `<Aside>`
+- [`<Figure>`](https://github.com/Peace-Research-Institute-Frankfurt/websites/wiki/Components#figure)
+- [`<Leadin/>`](https://github.com/Peace-Research-Institute-Frankfurt/websites/wiki/Components#leadin)
 - [`<Term/>`](https://github.com/Peace-Research-Institute-Frankfurt/websites/wiki/Components#term)
-- `<TermsList>`
+- [`<Quote/>`](https://github.com/Peace-Research-Institute-Frankfurt/websites/wiki/Components#term)
+
+## Local
+
+### TermsList
+
+Displays an alphabetical list of all terms in the current language.
+
+```md
+<TermsList/>
+```
+
+### Chevron
+
+Displays a miniature version of the CNTR logo to mark the end of a post.
+
+```md
+...Dann ist eine Trennung kaum möglich. Oder ist es „nur“ ein _alignment_ oder ein kurzfristiges, vielleicht militärisches Bündnis, das nicht lange Bestand haben wird? Dann können eine Unterstützung und Kooperation sinnvoll sein <Chevron/>
+```

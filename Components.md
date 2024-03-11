@@ -1,35 +1,39 @@
-You can embed a variety of interactive components in your markdown content to make things more interesting. Note that not all components are available on all products.
+In addition to [basic Markdown syntax](https://www.markdownguide.org/cheat-sheet/), our sites use custom MDX components to display media, interactive elements, and other rich content. Not all components are available on all sites.
 
 | Component                       | eLearning | New Work | PRIF Review | CNTR Monitor |
-| ------------------------------- | --------- | -------- | ------------|------------- |
-| [Lecture Video](#lecture-video) | Yes       | No       | n/a         |n/a           |
-| [Details](#details)             | Yes       | No       | n/a         |n/a           |
-| [Flip Cards]()                  | Yes       | No       | n/a         |n/a           |
-| [Term](#term)                   | Yes       | No       | n/a         |n/a           |
-| [Figure](#figure)               | Yes       | Yes      | n/a         |n/a           |
-| [Related](#related)             | Yes       | No       | n/a         |n/a           |
-| [Treaty](#treaty)               | Yes       | No       | n/a         |n/a           |
-| [Resolution](#resolution)       | Yes       | No       | n/a         |n/a           |
-| [Institution](#institution)     | Yes       | No       | n/a         |n/a           |
+| ------------------------------- | --------- | -------- | ----------- | ------------ |
+| [Aside](#aside)                 | No        | No       | Yes         | Yes          |
+| [Callout](#callout)             | No        | No       | No          | Yes          |
+| [Figure](#figure)               | Yes       | Yes      | Yes         | Yes          |
+| [Leadin](#leadin)               | No        | Yes      | Yes         | Yes          |
+| [Lecture Video](#lecture-video) | Yes       | No       | No          | No           |
+| [Details](#details)             | Yes       | No       | No          | No           |
+| [Flip Cards](#flip-cards)       | Yes       | No       | No          | No           |
+| [Term](#term)                   | Yes       | Yes      | No          | Yes          |
+| [Related](#related)             | Yes       | No       | No          | No           |
+| [Treaty](#treaty)               | Yes       | No       | No          | No           |
+| [Resolution](#resolution)       | Yes       | No       | No          | No           |
+| [Institution](#institution)     | Yes       | No       | No          | No           |
 
-## General Markdown Content
+## Aside
 
-Our system supports [basic Markdown syntax](https://www.markdownguide.org/cheat-sheet/), plus tables and footnotes. For images and quotes use the [Figure](#figure) and [Quote](#quote) components instead of the built-in Markdown syntax.
+Display secondary information in smaller type.
 
-## Lecture Video
+```md
+<Aside title="This is the title of the aside">
 
-```jsx
-<LectureVideo smil="lu19/lu19_vl4-2.smil" poster="https://nonproliferation-elearning.eu/learningunits/cyber/vid/lu19_vl4-2.jpg" subtitles="https://nonproliferation-elearning.eu/learningunits/cyber/vid/lu19_vl4-2.vtt" provider="video-stream">
-  This is the video's transcript. It can contain **bold**, _italics_, [links](#1), and most of the components listed below.
-</LectureVideo>
+This is the body of the aside. Markdown _is supported_.
+
+</Aside>
 ```
 
-### Props
+## Embed
 
-- `smil` **(Required)** - Path to a `smil` file on our existing server
-- `subtitles` **(Required)** - Path to a `.vtt` file containing subtitles for the video
-- `provider` **(Required)** - Defaults to `video-stream`.
-- `poster` - URL to a background image for the video
+Display external content in an iframe.
+
+```jsx
+<Embed src="/treaty/index.html" size="large" />
+```
 
 ## Flip Cards
 
@@ -44,7 +48,32 @@ Display a set of flippable cards containing arbitrary Markdown content.
 
 #### Props
 
-- `front` **(Required)**: Text to show on the front of the card. Shouldn't be longer than ~25 words to avoid overflow.
+- `front`: String (Required): Text to show on the front of the card. Shouldn't be longer than ~25 words to avoid overflow.
+
+## Leadin
+
+Displays text in alternate typography to mark the beginning of an article or section.
+
+```md
+<Leadin>The wealth of those societies</<Leadin> in which the capitalist mode of production prevails, presents itself as "an immense accumulation of commodities," its unit being a single commodity.
+```
+
+## Lecture Video
+
+```md
+<LectureVideo smil="lu19/lu19_vl4-2.smil" poster="https://nonproliferation-elearning.eu/learningunits/cyber/vid/lu19_vl4-2.jpg" subtitles="https://nonproliferation-elearning.eu/learningunits/cyber/vid/lu19_vl4-2.vtt" provider="video-stream">
+
+This is the video's transcript. It can contain **bold**, _italics_, [links](#1), and most of the components listed below.
+
+</LectureVideo>
+```
+
+### Props
+
+- `smil`: String (Required). Path to a `smil` file on our existing server
+- `subtitles`: Strign (Required). Path to a `.vtt` file containing subtitles for the video
+- `provider`: String (Required). Defaults to `video-stream`.
+- `poster`: String (Optional). URL to a background image for the video.
 
 ## Figure
 
@@ -63,24 +92,16 @@ Display an image.
 
 ### Props
 
-- `size` **(Required):** How big should the image appear in the layout? Possible values are `tiny`, `medium`, `large`, `huge`, `leftMargin`, and `rightMargin`.
-- `src` **(Required)**: The name of an image in the learning unit’s `assets` folder
-- `alt` **(Required)**: Short, visual description of the image. If you're new to writing alt text, [this article](https://www.maxkohler.com/posts/everything-i-know-about-alt-text/) is a good reference.
-- `caption`: Optional image caption
-- `credit`: Optional image credit
-- `license`: Must be a `license_id` defined in `/content/data/licenses.json`
-
-## Embed
-
-Display external content in an `<iframe/>`.
-
-```jsx
-<Embed src="/treaty/index.html" size="large" />
-```
+- `src`: String **(Required)**. The name of an image in the learning unit’s `assets` folder
+- `alt`: String **(Required)**. Short, visual description of the image. If you're new to writing alt text, [this article](https://www.maxkohler.com/posts/everything-i-know-about-alt-text/) is a good reference.
+- `size`: String (Optional). How big should the image appear in the layout? Possible values are `tiny`, `medium`, `large`, `huge`, `leftMargin`, and `rightMargin`.
+- `caption`: String (Optional). Image caption
+- `credit`: String (Optional): Image credit
+- `license`: String (Optional). Must be a `license_id` defined in your site's content model.
 
 ## Term
 
-Show an inline definition of a pre-defined term. To change the definition or to add a new term, edit `/content/data/terms.json`.
+Show an inline definition of a pre-defined term.
 
 ```md
 Agreements such as the <Term t="BWC">Biological Weapons Convention</Term> are designed to eliminate biological weapons.
@@ -88,24 +109,26 @@ Agreements such as the <Term t="BWC">Biological Weapons Convention</Term> are de
 
 ### Props
 
-- `t` **(Required):** Term to be defined. Must be a `term_id` defined in `/content/data/terms.json`
+- `t`: String (Required). Term to display. Must be a `term_id` defined in your site's content model.
 
 ## Quote
 
 Display a quotation.
 
-```jsx
-<Quote type="document" fullDocument="https://en.wikisource.org/wiki/The_Chance_for_Peace" cite='Dwight D. Eisenhower, "Chance for Peace", speech to American Society of Newspaper Editors.'>
-  [...] Every gun that is made, every warship launched, every rocket fired signifies, in the final sense, a theft from those who hunger and are not fed, those who are cold and are not clothed. This world in arms is not spending money alone.
+```md
+<Quote type="document" fullDocument="https://en.wikisource.org/wiki/The_Chance_for_Peace" cite="Dwight D. Eisenhower, 'Chance for Peace', speech to American Society of Newspaper Editors.">
+
+[...] Every gun that is made, every warship launched, every rocket fired signifies, in the final sense, a theft from those who hunger and are not fed, those who are cold and are not clothed. This world in arms is not spending money alone.
+
 </Quote>
 ```
 
 ### Props
 
-- `type`: Possible values are `document` and `default`. Defaults to `default`.
-- `audio` (Optional): Path to a valid `.mp3` file in the unit's `/asstes` folder
-- `fullDocument` (Optional): URL to the quote's source document.
-- `cite` (Optional)
+- `type`: String (optional, EUNPDC only). Possible values are `document` and `default`.
+- `audio`: String (Optional, EUNPDC only). Path to a valid `.mp3` file in the unit's `/asstes` folder.
+- `fullDocument`: String (Optional, EUNPDC only). URL to the quote's source document.
+- `cite`: String (Optional).
 
 ## Timeline/Event
 
@@ -264,64 +287,72 @@ To link to a unit as a whole, omit the `chapter` parameter.
 
 The `BarGraph` component creates bar charts. It is ideal for displaying data that is categorized along the x-axis and represented as bars along the y-axis.
 
-
 ```jsx
-import ChartExampleTemperatureReduced from '../../data/charts-example-temperature-reduced.csv';
-
-<BarGraph
-    data={ChartExampleTemperatureReduced}
-    xAxis={'date'}
-    xAxisTitle={'Date'}
-    yAxisTitle={'temperature (in °C)'}
-    series={['Austin','San Francisco']}
-    colorRangeStart='#FF5733'
-    colorRangeEnd='#33FF57'
-    maxValue={100}
-    title={"Example title"}
-    description={"Example description"}
-    legendTitle={'Example legend title'}
+import ChartExampleTemperatureReduced from "../../data/charts-example-temperature-reduced.csv"
+;<BarGraph
+  data={ChartExampleTemperatureReduced}
+  xAxis={"date"}
+  xAxisTitle={"Date"}
+  yAxisTitle={"temperature (in °C)"}
+  series={["Austin", "San Francisco"]}
+  colorRangeStart="#FF5733"
+  colorRangeEnd="#33FF57"
+  maxValue={100}
+  title={"Example title"}
+  description={"Example description"}
+  legendTitle={"Example legend title"}
 />
-
 ```
 
 ### Props:
 
-- `data` (Required) | Type: JSON or CSV data source 
+- `data` (Required) | Type: JSON or CSV data source
+
   - Data source for the chart. ( Type: JSON or CSV data source)
 
-- `xAxis` | Type: String 
+- `xAxis` | Type: String
+
   - The data property (column) to be used on the x-axis. If this is not set, the first property (column) of the data source is used.
 
-- `xAxisTitle` | Type: String 
+- `xAxisTitle` | Type: String
+
   - Title for the x-axis.
 
-- `yAxisTitle` | Type: String 
+- `yAxisTitle` | Type: String
+
   - Title for the y-axis.
 
-- `series` | Type: Array 
+- `series` | Type: Array
+
   - Data properties (columns) to be read. If this is not set all the properties on the data source will be displayed.
 
 - `colorRangeStart` | String (Hexadecimal color code) | Default: '#6889a1'
-    - Starting color for bar color scale.
+
+  - Starting color for bar color scale.
 
 - `colorRangeEnd` | String (Hexadecimal color code) | Default: '#203b54'
-    - Ending color for bar color scale.
+
+  - Ending color for bar color scale.
 
 - `maxValue` | Type: Number
-    - Maximum value for the y-axis.
+
+  - Maximum value for the y-axis.
 
 - `title` | Type: String
-    - An optional chart title for accessibility purposes. This title will be read by a screen reader, but is not visible.
+
+  - An optional chart title for accessibility purposes. This title will be read by a screen reader, but is not visible.
 
 - `description` | Type: String
-    - An optional chart description for accessibility purposes. This description will be read by a screen reader, but is not visible.
+
+  - An optional chart description for accessibility purposes. This description will be read by a screen reader, but is not visible.
 
 - `legendTitle` | Type: String
-    - An optional chart legend title for accessibility purposes. This chart legend title will be read by a screen reader, but is not visible.
+  - An optional chart legend title for accessibility purposes. This chart legend title will be read by a screen reader, but is not visible.
 
 ### Data Format:
+
 | date       | New York | San Francisco | Austin |
-|------------|----------|---------------|--------|
+| ---------- | -------- | ------------- | ------ |
 | 2011-10-01 | 63.4     | 62.7          | 72.2   |
 | 2011-10-02 | 58.0     | 59.9          | 67.7   |
 | 2011-10-03 | 53.3     | 59.1          | 69.4   |
@@ -329,66 +360,69 @@ import ChartExampleTemperatureReduced from '../../data/charts-example-temperatur
 | 2011-10-05 | 64.2     | 58.7          | 72.4   |
 | 2011-10-06 | 58.8     | 57.0          | 77.0   |
 | 2011-10-07 | 57.9     | 56.7          | 82.3   |
-| ...        | ...     | ...          | ...   |
+| ...        | ...      | ...           | ...    |
 
 In this example the `date` column would be used as the x-axis unless another name is given via the `xAxis`property.
 The other columns will be displayed as the bars.
-
-
 
 ## LineChart (Coming soon)
 
 The `LineChart` component is designed to create line charts. It is suitable for displaying data over a continuous range, such as time series data.
 
-
 ```jsx
-import ChartExampleTemperatureReduced from '../../data/charts-example-temperature-reduced.csv';
-
-<LineChart
-    data={ChartExampleTemperatureReduced}
-    xAxis={'date'}
-    xAxisTitle={'time'}
-    yAxisTitle={'temperature (°F)'}
-    series={['Austin','San Francisco']}
-    colorRangeStart='#FF5733'
-    colorRangeEnd='#33FF57'
-    xAxisDateOptions={{
-        year: "numeric",
-        month: "numeric",
-    }}
-    title={"Example title"}
-    description={"Example description"}
-    legendTitle={'Example legend title'}
+import ChartExampleTemperatureReduced from "../../data/charts-example-temperature-reduced.csv"
+;<LineChart
+  data={ChartExampleTemperatureReduced}
+  xAxis={"date"}
+  xAxisTitle={"time"}
+  yAxisTitle={"temperature (°F)"}
+  series={["Austin", "San Francisco"]}
+  colorRangeStart="#FF5733"
+  colorRangeEnd="#33FF57"
+  xAxisDateOptions={{
+    year: "numeric",
+    month: "numeric",
+  }}
+  title={"Example title"}
+  description={"Example description"}
+  legendTitle={"Example legend title"}
 />
-
 ```
 
 ### Props:
 
 - `data` (Required) | Type: JSON or CSV data source
-    - Data source for the chart. ( Type: JSON or CSV data source)
-    - The column used for the xAxis must contain either a Number or a date in the following format: yyyy-mm-dd
+
+  - Data source for the chart. ( Type: JSON or CSV data source)
+  - The column used for the xAxis must contain either a Number or a date in the following format: yyyy-mm-dd
 
 - `xAxis` | Type: String
-    - The data property (column) to be used on the x-axis. If this is not set, the first property (column) of the data source is used.
+
+  - The data property (column) to be used on the x-axis. If this is not set, the first property (column) of the data source is used.
 
 - `xAxisTitle` | Type: String
-    - Title for the x-axis.
+
+  - Title for the x-axis.
 
 - `yAxisTitle` | Type: String
-    - Title for the y-axis.
+
+  - Title for the y-axis.
 
 - `series` | Type: Array
-    - Data properties (columns) to be read. If this is not set all the properties on the data source will be displayed.
+
+  - Data properties (columns) to be read. If this is not set all the properties on the data source will be displayed.
 
 - `colorRangeStart` | String (Hexadecimal color code) | Default: '#6889a1'
-    - Starting color for line color scale.
+
+  - Starting color for line color scale.
 
 - `colorRangeEnd` | String (Hexadecimal color code) | Default: '#203b54'
-    - Ending color for line color scale.
 
-- `xAxisDateOptions` |  Type: Object | Default: { month: 'long' } 
-  - Options for formatting dates on the x-axis. 
+  - Ending color for line color scale.
+
+- `xAxisDateOptions` | Type: Object | Default: { month: 'long' }
+
+  - Options for formatting dates on the x-axis.
   - The object can contain the properties:
     - weekday -> long, short, narrow
     - year -> numeric, 2-digit
@@ -396,17 +430,20 @@ import ChartExampleTemperatureReduced from '../../data/charts-example-temperatur
     - day -> numeric, 2-digit
 
 - `title` | Type: String
-    - An optional chart title for accessibility purposes. This title will be read by a screen reader, but is not visible.
+
+  - An optional chart title for accessibility purposes. This title will be read by a screen reader, but is not visible.
 
 - `description` | Type: String
-    - An optional chart description for accessibility purposes. This description will be read by a screen reader, but is not visible.
+
+  - An optional chart description for accessibility purposes. This description will be read by a screen reader, but is not visible.
 
 - `legendTitle` | Type: String
-    - An optional chart legend title for accessibility purposes. This chart legend title will be read by a screen reader, but is not visible.
+  - An optional chart legend title for accessibility purposes. This chart legend title will be read by a screen reader, but is not visible.
 
 ### Data Format:
+
 | date       | New York | San Francisco | Austin |
-|------------|----------|---------------|--------|
+| ---------- | -------- | ------------- | ------ |
 | 2011-10-01 | 63.4     | 62.7          | 72.2   |
 | 2011-10-02 | 58.0     | 59.9          | 67.7   |
 | 2011-10-03 | 53.3     | 59.1          | 69.4   |
@@ -414,7 +451,7 @@ import ChartExampleTemperatureReduced from '../../data/charts-example-temperatur
 | 2011-10-05 | 64.2     | 58.7          | 72.4   |
 | 2011-10-06 | 58.8     | 57.0          | 77.0   |
 | 2011-10-07 | 57.9     | 56.7          | 82.3   |
-| ...        | ...     | ...          | ...   |
+| ...        | ...      | ...           | ...    |
 
 In this example the `date` column would be used as the x-axis, unless another name is given via the `xAxis` property.
 The other columns will be displayed as the lines.
@@ -423,47 +460,44 @@ The other columns will be displayed as the lines.
 
 The `PieChart` component is designed to create pie charts. It is useful for displaying data as a part of a whole, where each category represents a portion of the whole.
 
-
 ```jsx
-import MapExampleCountries from '../../data/map-example-countries.csv';
-
-<PieChart
-    data={MapExampleCountries}
-    title={"Example title"}
-    description={"Example description"}
-    legendTitle={'Example legend title'}
-/>
-
+import MapExampleCountries from "../../data/map-example-countries.csv"
+;<PieChart data={MapExampleCountries} title={"Example title"} description={"Example description"} legendTitle={"Example legend title"} />
 ```
 
 ### Props:
 
 - `data` (Required) | Type: JSON or CSV data source
   - Data source for the chart. ( Type: JSON or CSV data source)
-  
 - `colorRangeStart` | String (Hexadecimal color code) | Default: '#6889a1'
+
   - Starting color for pie color scale.
 
 - `colorRangeEnd` | String (Hexadecimal color code) | Default: '#203b54'
+
   - Ending color for pie color scale.
 
 - `title` | Type: String
+
   - An optional chart title for accessibility purposes. This title will be read by a screen reader, but is not visible.
 
 - `description` | Type: String
+
   - An optional chart description for accessibility purposes. This description will be read by a screen reader, but is not visible.
 
 - `legendTitle` | Type: String
   - An optional chart legend title for accessibility purposes. This chart legend title will be read by a screen reader, but is not visible.
 
 ### Data Format:
+
 | name           | ISO_A3_EH | value |
-|----------------|-----------|-------|
+| -------------- | --------- | ----- |
 | United Kingdom | GBR       | 68    |
 | Germany        | DEU       | 22    |
 | Ghana          | GHA       | 45    |
 
 Following column names are mandatory:
+
 - `name`: serves as the identifier for a pie piece
 - `value`: column will be used to calculate the pie piece size.
 
@@ -476,71 +510,62 @@ The Layered Map component is a customizable React component that allows you to d
 - Currently supports two types of data layers: "CountryStatisticsLayer" and "MarkerLayer".
 
 ```jsx
-
 <LayeredMap
-    centerLat={30} // map center latitude
-    centerLong={0} // map center longitude
-    mapScale={10} // map scale (zoomed in)
-    legendPosition="top-right" // Legend position
-    title="My Custom Map" // Map title
-    description="This is a custom map with data layers." // Map description
-    legendTitle="Legend" // Legend title
+  centerLat={30} // map center latitude
+  centerLong={0} // map center longitude
+  mapScale={10} // map scale (zoomed in)
+  legendPosition="top-right" // Legend position
+  title="My Custom Map" // Map title
+  description="This is a custom map with data layers." // Map description
+  legendTitle="Legend" // Legend title
 >
-    {/* Add data layer components here */}
+  {/* Add data layer components here */}
 </LayeredMap>
 ```
 
 ### Props
 
--  `children` | Type: React Component(s)
-    -   The `children` should contain one or more of the specified data layer components. These data layer components will be layered on top of the base map. Other types of components will not be rendered.
-   
+- `children` | Type: React Component(s)
 
--  `centerLat` | Type: Number | Default: 0
-    -   Sets the latitude (vertical position) at which the map should be centered.
+  - The `children` should contain one or more of the specified data layer components. These data layer components will be layered on top of the base map. Other types of components will not be rendered.
 
+- `centerLat` | Type: Number | Default: 0
 
--  `centerLong` | Type: Number | Default: 0
-    -   Sets the longitude (horizontal position) at which the map should be centered.
+  - Sets the latitude (vertical position) at which the map should be centered.
 
+- `centerLong` | Type: Number | Default: 0
 
--  `mapScale` | Type: Number | Default: 1
-    -   Specifies the scale or zoom level of the map. The higher the value the more it is zoomed in.
+  - Sets the longitude (horizontal position) at which the map should be centered.
 
+- `mapScale` | Type: Number | Default: 1
 
--  `legendPosition` | Type: String | Default: 'top-left'
-    -   Determines the position of the legend on the map. You can set it to one of the following values: 'top-left', 'top-right', 'bottom-left', or 'bottom-right'.
+  - Specifies the scale or zoom level of the map. The higher the value the more it is zoomed in.
 
+- `legendPosition` | Type: String | Default: 'top-left'
 
--  `title` | Type: String
-    -   An optional map title for accessibility purposes. This title will be read by a screen reader, but is not visible.
+  - Determines the position of the legend on the map. You can set it to one of the following values: 'top-left', 'top-right', 'bottom-left', or 'bottom-right'.
 
+- `title` | Type: String
 
--  `description` | Type: String
-    -   An optional map description for accessibility purposes. This description will be read by a screen reader, but is not visible.
+  - An optional map title for accessibility purposes. This title will be read by a screen reader, but is not visible.
 
+- `description` | Type: String
 
--  `legendTitle` | Type: String
-    -   An optional legend title for accessibility purposes. This description will be read by a screen reader, but is not visible.
+  - An optional map description for accessibility purposes. This description will be read by a screen reader, but is not visible.
+
+- `legendTitle` | Type: String
+  - An optional legend title for accessibility purposes. This description will be read by a screen reader, but is not visible.
 
 ## DataLayers
- 
-### CountryStatisticsLayer
-The `CountryStatisticsLayer` can be used within the `LayeredMap` component. This component provides the capability to color countries on the map based on given values from a data source, which can be either JSON or CSV format.
-```jsx
-import MapExampleCountries from '../../data/map-example-countries.csv';
 
-<LayeredMap>
-    <CountryStatisticsLayer
-        data={MapExampleData}
-        statisticsGroupName='Population Percentage'
-        legendSize={4}
-        roundLegendValues={false}
-        projection="mercator"
-        renderLegend={true}
-        colorRangeStart='#FF5733'
-        colorRangeEnd='#33FF57'
-    />
+### CountryStatisticsLayer
+
+The `CountryStatisticsLayer` can be used within the `LayeredMap` component. This component provides the capability to color countries on the map based on given values from a data source, which can be either JSON or CSV format.
+
+```jsx
+import MapExampleCountries from "../../data/map-example-countries.csv"
+;<LayeredMap>
+  <CountryStatisticsLayer data={MapExampleData} statisticsGroupName="Population Percentage" legendSize={4} roundLegendValues={false} projection="mercator" renderLegend={true} colorRangeStart="#FF5733" colorRangeEnd="#33FF57" />
 </LayeredMap>
 ```
 
@@ -549,51 +574,47 @@ import MapExampleCountries from '../../data/map-example-countries.csv';
 The `CountryStatisticsLayer` component accepts the following props:
 
 - `data` (Required) | Type: JSON or CSV data source
-    -    The `data` prop is required and is used to provide the statistical data that will be used to determine the colors of countries on the map.
 
+  - The `data` prop is required and is used to provide the statistical data that will be used to determine the colors of countries on the map.
 
 - `statisticsGroupName` (Required) | Type: String
-    -    The `statisticsGroupName` prop is required and serves as the label for the legend.
 
+  - The `statisticsGroupName` prop is required and serves as the label for the legend.
 
--  `legendSize` | Type: Number | Default: 5
-    -    The `legendSize` prop specifies the number of distinct categories or values that will be represented in the legend.
+- `legendSize` | Type: Number | Default: 5
+  - The `legendSize` prop specifies the number of distinct categories or values that will be represented in the legend.
+- `roundLegendValues` | Type: Boolean | Default: true
 
-    
--  `roundLegendValues` | Type: Boolean | Default: true
-    -    When set to `true`, the `roundLegendValues` prop rounds the legend values to whole numbers.
+  - When set to `true`, the `roundLegendValues` prop rounds the legend values to whole numbers.
 
+- `colorRangeStart` | Type: String (Hexadecimal color code) | Default: '#97aabd'
 
--  `colorRangeStart` | Type: String (Hexadecimal color code) | Default: '#97aabd'
-    -    The `colorRangeStart` prop specifies the starting color in the gradient range that will be used for coloring countries on the map and inside the legend steps.
+  - The `colorRangeStart` prop specifies the starting color in the gradient range that will be used for coloring countries on the map and inside the legend steps.
 
-
--  `colorRangeEnd` | Type: String (Hexadecimal color code) | Default: '#274868'
-    -    The `colorRangeEnd` prop specifies the ending color in the gradient range that will be used for coloring countries on the map and inside the legend steps.
-
+- `colorRangeEnd` | Type: String (Hexadecimal color code) | Default: '#274868'
+  - The `colorRangeEnd` prop specifies the ending color in the gradient range that will be used for coloring countries on the map and inside the legend steps.
 
 ### Data Format
+
 | name           | ISO_A3_EH | value |
-|----------------|-----------|-------|
+| -------------- | --------- | ----- |
 | United Kingdom | GBR       | 68    |
 | Germany        | DEU       | 22    |
 | Ghana          | GHA       | 45    |
 
 Following column names are mandatory:
+
 - `ISO_A3_EH`: serves as the identifier for a specific country
 - `value`: column will be used to display in the statistic
 
-
 ### MarkerLayer
-The `MarkerLayer` can be used within the `LayeredMap` component. This component provides the capability displaying multiple markers on the map.
-```jsx
-import MapExampleLocations from '../../data/map-example-locations.csv';
 
-<LayeredMap>
-    <MarkerLayer
-        markerGroupName='Lorem Ipsum Kraftwerke'
-        data={MapExampleLocations}
-    />
+The `MarkerLayer` can be used within the `LayeredMap` component. This component provides the capability displaying multiple markers on the map.
+
+```jsx
+import MapExampleLocations from "../../data/map-example-locations.csv"
+;<LayeredMap>
+  <MarkerLayer markerGroupName="Lorem Ipsum Kraftwerke" data={MapExampleLocations} />
 </LayeredMap>
 ```
 
@@ -602,22 +623,22 @@ import MapExampleLocations from '../../data/map-example-locations.csv';
 The `MarkerLayer` component accepts the following props:
 
 1.  `markerGroupName` (Required) | Type: String
-    -   The `markerGroupName` prop is required and serves as the label for the legend.
 
+    - The `markerGroupName` prop is required and serves as the label for the legend.
 
 2.  `data` (Required) | Type: JSON or CSV data source
-    -   The data prop is required and is used to provide the location data of the markers.
-
+    - The data prop is required and is used to provide the location data of the markers.
 
 ### Data Format
-| Name           | lat           | long          |
-|----------------|---------------|---------------|
-| Dombarovskiy   | 51°01'27.29"N | 59°47'58.11"E | 
-| Uzhur          | 55°16'05.74"N | 89°44'50.15"E | 
-| Kozel’sk       | 53°56'37.77"N | 35°46'10.36"E | 
 
+| Name         | lat           | long          |
+| ------------ | ------------- | ------------- |
+| Dombarovskiy | 51°01'27.29"N | 59°47'58.11"E |
+| Uzhur        | 55°16'05.74"N | 89°44'50.15"E |
+| Kozel’sk     | 53°56'37.77"N | 35°46'10.36"E |
 
 Following column names are mandatory:
+
 - `lat`: The latitude coordinate of the marker.
 - `long`: The longitude coordinate of the marker.
 
