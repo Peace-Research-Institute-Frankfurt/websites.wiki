@@ -41,6 +41,7 @@ Use frontmatter in `index.mdx` to set the new issue's title, year, cover image, 
 
 - `order`: String (required). Used to determine where the issue appears in the archive.
 - `year`: Number (required). Publication year as a four-digit integer, used to determine the issue's URL.
+- `publication_date` (optional). Publication date in YYYY-MM-DD format.
 - `title`: String (required).
 - `intro`: String (optional)
 - `color`: String (optional). Set a featured colour for the issue. Light and dark shades will be generated automatically and used throughout the issue and post views. Supports all [CSS colour formats](https://developer.mozilla.org/en-US/docs/Web/CSS/color). Hex values must be enclosed in double quotes.
