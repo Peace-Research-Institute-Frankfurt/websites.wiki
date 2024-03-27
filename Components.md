@@ -473,26 +473,11 @@ import MapExampleCountries from "../../data/map-example-countries.csv"
 
 ### Props:
 
-- `data` (Required) | Type: JSON or CSV data source
-  - Data source for the chart. ( Type: JSON or CSV data source)
-- `colorRangeStart` | String (Hexadecimal color code) | Default: '#6889a1'
-
-  - Starting color for pie color scale.
-
-- `colorRangeEnd` | String (Hexadecimal color code) | Default: '#203b54'
-
-  - Ending color for pie color scale.
-
-- `title` | Type: String
-
-  - An optional chart title for accessibility purposes. This title will be read by a screen reader, but is not visible.
-
-- `description` | Type: String
-
-  - An optional chart description for accessibility purposes. This description will be read by a screen reader, but is not visible.
-
-- `legendTitle` | Type: String
-  - An optional chart legend title for accessibility purposes. This chart legend title will be read by a screen reader, but is not visible.
+- `data`: Array (Required). Data for the chart. Can be a plain array or pulled from a `csv` or `json` via `import`.
+- `colors`: Array (Optional). Colours for the map. Used as-is for categorical data, for numerical data the first two values are used to compute a gradient scale. Default: `['#6889a1', '#203b54']`.
+- `title`: String (Optional). A title for screen reader users.
+- `description`: String (Optional). An optional description for screen reader users.
+- `legendTitle`: String (Optional). An optional title legend title for screen reader users
 
 ### Data Format:
 
@@ -570,7 +555,8 @@ The `CountryStatisticsLayer` can be used within the `LayeredMap` component. This
 
 ```jsx
 import MapExampleCountries from "../../data/map-example-countries.csv"
-;<LayeredMap>
+
+<LayeredMap>
   <CountryStatisticsLayer data={MapExampleData} statisticsGroupName="Population Percentage" legendSize={4} roundLegendValues={false} projection="mercator" renderLegend={true} colorRangeStart="#FF5733" colorRangeEnd="#33FF57" />
 </LayeredMap>
 ```
@@ -581,24 +567,11 @@ The `CountryStatisticsLayer` component accepts the following props:
 
 - `data` (Required) | Type: JSON or CSV data source
 
-  - The `data` prop is required and is used to provide the statistical data that will be used to determine the colors of countries on the map.
-
-- `statisticsGroupName` (Required) | Type: String
-
-  - The `statisticsGroupName` prop is required and serves as the label for the legend.
-
-- `legendSize` | Type: Number | Default: 5
-  - The `legendSize` prop specifies the number of distinct categories or values that will be represented in the legend.
-- `roundLegendValues` | Type: Boolean | Default: true
-
-  - When set to `true`, the `roundLegendValues` prop rounds the legend values to whole numbers.
-
-- `colorRangeStart` | Type: String (Hexadecimal color code) | Default: '#97aabd'
-
-  - The `colorRangeStart` prop specifies the starting color in the gradient range that will be used for coloring countries on the map and inside the legend steps.
-
-- `colorRangeEnd` | Type: String (Hexadecimal color code) | Default: '#274868'
-  - The `colorRangeEnd` prop specifies the ending color in the gradient range that will be used for coloring countries on the map and inside the legend steps.
+- `data`: Array (Required). Data for the chart. Can be a plain array or pulled from a `csv` or `json` via `import`.
+- `colors`: Array (Optional). Colours for the map. Used as-is for categorical data, for numerical data the first two values are used to compute a gradient scale. Default: `['#6889a1', '#203b54']`.
+- `statisticsGroupName`: String (Required). Label for the legend.
+- `legendSize`: Integer (Required). Sets the number of visible thresholds in case of numerical data. Default: `5`.
+- `roundLegendValues`: Boolean (Optional). Should legend values be rounded? Default: `true`.
 
 ### Data Format
 
@@ -610,8 +583,8 @@ The `CountryStatisticsLayer` component accepts the following props:
 
 Following column names are mandatory:
 
-- `ISO_A3_EH`: serves as the identifier for a specific country
-- `value`: column will be used to display in the statistic
+- `ISO_A3_EH`: Identifies a specific country
+- `value`: Plotted value
 
 ### MarkerLayer
 
