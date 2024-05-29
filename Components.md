@@ -98,6 +98,7 @@ Display an image.
 - `caption`: String (Optional). Image caption
 - `credit`: String (Optional): Image credit
 - `license`: String (Optional). Must be a `license_id` defined in your site's content model.
+- `discourageSaving`: Boolean (Optional).
 
 ## Term
 
