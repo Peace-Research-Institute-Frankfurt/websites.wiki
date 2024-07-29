@@ -22,24 +22,24 @@ We also need to get our authors to write all the questions.
 
 1. Deploy new learning unit content (preferably to a subdomain). Don't overwrite existing Lernbar content
 2. Update the moodle template
-	2.1. Update the [course renderer](https://github.com/Peace-Research-Institute-Frankfurt/elearning-moodle/blob/main/renderers/course_renderer.php#L80) to construct the URL using a parameter called `link_prefix`, which needs to come from a custom field in the Moodle admin.
-	2.2. Update the [front page template](https://github.com/Peace-Research-Institute-Frankfurt/elearning-moodle/blob/main/templates/home.mustache#L87) so it only renders contributors where `has_courses` is `true`.
-	2.3. Deploy the updated Moodle template
+  2.1. Update the [course renderer](https://github.com/Peace-Research-Institute-Frankfurt/elearning-moodle/blob/main/renderers/course_renderer.php#L80) to construct the URL using a parameter called `link_prefix`, which needs to come from a custom field in the Moodle admin.
+  2.2. Update the [front page template](https://github.com/Peace-Research-Institute-Frankfurt/elearning-moodle/blob/main/templates/home.mustache#L87) so it only renders contributors where `has_courses` is `true`.
+  2.3. Deploy the updated Moodle template
 3. For each new/updated learning unit:
-	3.1. If the new unit is based on an existing one, [export the existing questions](https://docs.moodle.org/402/en/Export_questions) in the matching category from the question bank ([GIFT format](https://docs.moodle.org/402/en/GIFT_format) seems usable enough), send them to the authors and get notes. Otherwise, have the authors supply questions in plain text format.
-	3.2. Create new quiz module and hide it from students
-	3.3. Create new question bank category (ie. "LU 01 Update")
-	3.4. Create new questions inside that category based on author notes
-	3.5. Add 10 random questions based on filter condition to the quiz module, using the new question bank category.
+  3.1. If the new unit is based on an existing one, [export the existing questions](https://docs.moodle.org/402/en/Export_questions) in the matching category from the question bank ([GIFT format](https://docs.moodle.org/402/en/GIFT_format) seems usable enough), send them to the authors and get notes. Otherwise, have the authors supply questions in plain text format.
+  3.2. Create new quiz module and hide it from students
+  3.3. Create new question bank category (ie. "LU 01 Update")
+  3.4. Create new questions inside that category based on author notes
+  3.5. Add 10 random questions based on filter condition to the quiz module, using the new question bank category.
 4. For each certificate module
-	4.1. Duplicate it and hide it from students
-	4.2. Update the access restriction settings to use the newly-created quiz modules from 1.1
-	4.3. Update the PDF template to reflect any changes in unit titles or other data
+  4.1. Duplicate it and hide it from students
+  4.2. Update the access restriction settings to use the newly-created quiz modules from 1.1
+  4.3. Update the PDF template to reflect any changes in unit titles or other data
 5. Add any new contributors through [Site administration -> Appearance -> Contributors](https://nonproliferation-elearning.eu/admin/settings.php?section=theme_hsfk_slideshow). They won't appear on the front page yet due to 2.2.
 5. Breakover (time-sensitive)
-	5.1. For each new/updated learning unit:
-		5.1.1. Hide the old quiz, show the new one
-		5.1.2. Update `link_prefix` custom field (see 2) to point to the new content
-		5.1.3. Update `LU Authors` custom field (Settings -> Other fields) to reflect any authorship changes
-	5.2. For each certificate module
-		5.2.1. Hide the old certificate module, show the new one
+  5.1. For each new/updated learning unit:
+    5.1.1. Hide the old quiz, show the new one
+    5.1.2. Update `link_prefix` custom field (see 2) to point to the new content
+    5.1.3. Update `LU Authors` custom field (Settings -> Other fields) to reflect any authorship changes
+  5.2. For each certificate module
+    5.2.1. Hide the old certificate module, show the new one
