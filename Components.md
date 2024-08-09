@@ -14,6 +14,9 @@ In addition to [basic Markdown syntax](https://www.markdownguide.org/cheat-sheet
 | [Treaty](#treaty)               | Yes       | No       | No          | No           |
 | [Resolution](#resolution)       | Yes       | No       | No          | No           |
 | [Institution](#institution)     | Yes       | No       | No          | No           |
+| [Line Chart](#line-graph)       | Yes       | No       | No          | No           |
+| [Pie Chart](#pie-chart)         | Yes       | No       | No          | No           |
+| [Layered Map](#layered-map)     | Yes       | No       | No          | No           |
 
 ## Aside
 
@@ -290,7 +293,7 @@ Display a link to a related learning unit or chapter.
 
 To link to a unit as a whole, omit the `chapter` parameter.
 
-## BarGraph (Coming soon)
+## BarGraph
 
 The `BarGraph` component creates bar charts. It is ideal for displaying data that is categorized along the x-axis and represented as bars along the y-axis.
 
@@ -372,7 +375,7 @@ import ChartExampleTemperatureReduced from "../../data/charts-example-temperatur
 In this example the `date` column would be used as the x-axis unless another name is given via the `xAxis`property.
 The other columns will be displayed as the bars.
 
-## LineChart (Coming soon)
+## LineChart
 
 The `LineChart` component is designed to create line charts. It is suitable for displaying data over a continuous range, such as time series data.
 
@@ -463,7 +466,7 @@ import ChartExampleTemperatureReduced from "../../data/charts-example-temperatur
 In this example the `date` column would be used as the x-axis, unless another name is given via the `xAxis` property.
 The other columns will be displayed as the lines.
 
-## PieChart (Coming soon)
+## PieChart
 
 The `PieChart` component is designed to create pie charts. It is useful for displaying data as a part of a whole, where each category represents a portion of the whole.
 
@@ -493,7 +496,7 @@ Following column names are mandatory:
 - `name`: serves as the identifier for a pie piece
 - `value`: column will be used to calculate the pie piece size.
 
-## LayeredMap (Coming Soon)
+## LayeredMap
 
 The Layered Map component is a customizable React component that allows you to display a world map with various data layers. It can overlay different types of information on the map, such as country statistics and markers.
 
