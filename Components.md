@@ -14,9 +14,9 @@ In addition to [basic Markdown syntax](https://www.markdownguide.org/cheat-sheet
 | [Treaty](#treaty)               | Yes       | No       | No          | No           |
 | [Resolution](#resolution)       | Yes       | No       | No          | No           |
 | [Institution](#institution)     | Yes       | No       | No          | No           |
-| [LineChart](#linegraph)       | Yes       | No       | No          | No           |
-| [PieChart](#piechart)         | Yes       | No       | No          | No           |
-| [LayeredMap](#layeredmap)     | Yes       | No       | No          | No           |
+| [LineChart](#linegraph)         | Yes       | No       | No          | No           |
+| [PieChart](#piechart)           | Yes       | No       | No          | No           |
+| [LayeredMap](#layeredmap)       | Yes       | No       | No          | No           |
 
 ## Aside
 
@@ -504,6 +504,8 @@ The Layered Map component is a customizable React component that allows you to d
 - Add multiple data layers to the map.
 - Currently supports two types of data layers: "CountryStatisticsLayer" and "MarkerLayer".
 
+Use [SVG Crowbar](http://nytimes.github.io/svg-crowbar/) to save maps as SVG for further editing or video use.
+
 ```jsx
 <LayeredMap
   centerLat={30} // map center latitude
@@ -558,9 +560,8 @@ The Layered Map component is a customizable React component that allows you to d
 The `CountryStatisticsLayer` can be used within the `LayeredMap` component. This component provides the capability to color countries on the map based on given values from a data source, which can be either JSON or CSV format.
 
 ```jsx
-import MapExampleCountries from "../../data/map-example-countries.csv"
-
-<LayeredMap>
+import MapExampleData from "../../data/map-example-countries.csv"
+;<LayeredMap>
   <CountryStatisticsLayer data={MapExampleData} statisticsGroupName="Population Percentage" legendSize={4} roundLegendValues={false} projection="mercator" renderLegend={true} colorRangeStart="#FF5733" colorRangeEnd="#33FF57" />
 </LayeredMap>
 ```
@@ -568,8 +569,6 @@ import MapExampleCountries from "../../data/map-example-countries.csv"
 ### Props
 
 The `CountryStatisticsLayer` component accepts the following props:
-
-- `data` (Required) | Type: JSON or CSV data source
 
 - `data`: Array (Required). Data for the chart. Can be a plain array or pulled from a `csv` or `json` via `import`.
 - `colors`: Array (Optional). Colours for the map. Used as-is for categorical data, for numerical data the first two values are used to compute a gradient scale. Default: `['#6889a1', '#203b54']`.
