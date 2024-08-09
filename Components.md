@@ -535,8 +535,8 @@ Use [SVG Crowbar](http://nytimes.github.io/svg-crowbar/) to save maps as SVG for
   - Sets the longitude (horizontal position) at which the map should be centered.
 
 - `mapScale` | Type: Number | Default: 1
-
   - Specifies the scale or zoom level of the map. The higher the value the more it is zoomed in.
+- `layout` (optional): See [Figure](#figure)
 
 - `legendPosition` | Type: String | Default: 'top-left'
 
