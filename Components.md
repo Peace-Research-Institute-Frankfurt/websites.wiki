@@ -14,9 +14,9 @@ In addition to [basic Markdown syntax](https://www.markdownguide.org/cheat-sheet
 | [Treaty](#treaty)               | Yes       | No       | No          | No           |
 | [Resolution](#resolution)       | Yes       | No       | No          | No           |
 | [Institution](#institution)     | Yes       | No       | No          | No           |
-| [Line Chart](#line-graph)       | Yes       | No       | No          | No           |
-| [Pie Chart](#pie-chart)         | Yes       | No       | No          | No           |
-| [Layered Map](#layered-map)     | Yes       | No       | No          | No           |
+| [LineChart](#linegraph)       | Yes       | No       | No          | No           |
+| [PieChart](#piechart)         | Yes       | No       | No          | No           |
+| [LayeredMap](#layeredmap)     | Yes       | No       | No          | No           |
 
 ## Aside
 
