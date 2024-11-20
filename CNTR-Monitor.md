@@ -4,6 +4,10 @@
 | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [monitor.cntrarmscontrol.org](https://monitor.cntrarmscontrol.org/) | [![Netlify Status](https://api.netlify.com/api/v1/badges/e20bc7bc-3b8f-42e0-bcfc-d36721be2bf0/deploy-status)](https://app.netlify.com/sites/cntr-monitor/deploys) |
 
+# Hosting
+
+The Monitor subpage is hosted via Netlify directly and technically not part of the CNTR webpage. So access restrictions and other settings can be performed via the Netlify backend.
+
 # Content Model
 
 The site is made up for five separate content types (_Issues_, _Posts_, _Terms_, _Authors_, and _Pages_) and localised into two languages (English and German). All content is stored in the form of MDX files in the `/content` directory, which is structured as follows:
